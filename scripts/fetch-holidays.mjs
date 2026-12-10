@@ -1,6 +1,7 @@
 // Descarga los feriados de los países de América desde Nager.Date
 // y escribe data/holidays.json, data/holidays.js (para la app) e ics/<PAÍS>.ics
-// (solo feriados oficiales: son los archivos que se publican para suscribirse).
+// e ics/todos.ics con los países base juntos (solo feriados oficiales: son los
+// archivos que se publican para suscribirse).
 // Uso: node scripts/fetch-holidays.mjs [añoInicio] [añoFin]
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -8,8 +9,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const require = createRequire(import.meta.url);
-const { NAMES } = require("../src/countries.js");
-const { normalize, buildICS } = require("../src/ics.js");
+const { NAMES, DEFAULT_LAYERS, flag } = require("../src/countries.js");
+const { normalize, buildICS, buildCombinedICS } = require("../src/ics.js");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const API = "https://date.nager.at/api/v3";
@@ -72,9 +73,15 @@ await mkdir(path.join(ROOT, "data"), { recursive: true });
 await mkdir(path.join(ROOT, "ics"), { recursive: true });
 await writeFile(path.join(ROOT, "data/holidays.json"), JSON.stringify(data, null, 1));
 await writeFile(path.join(ROOT, "data/holidays.js"), "window.HOLIDAY_DATA = " + JSON.stringify(data) + ";\n");
+const officialOnly = c => c.holidays.filter(h => h.global && h.types.includes("Public"));
 for (const [code, c] of Object.entries(countries)) {
-  const ics = buildICS({ code, countryName: c.name, holidays: c.holidays.filter(h => h.global && h.types.includes("Public")) });
-  await writeFile(path.join(ROOT, `ics/${code}.ics`), ics);
+  await writeFile(path.join(ROOT, `ics/${code}.ics`), buildICS({ code, countryName: c.name, holidays: officialOnly(c) }));
 }
+// Un solo calendario con los países base, para suscribirse a todos de una vez.
+await writeFile(path.join(ROOT, "ics/todos.ics"), buildCombinedICS({
+  name: "Feriados de América",
+  countries: DEFAULT_LAYERS.filter(c => countries[c]).map(code => ({
+    code, countryName: countries[code].name, flag: flag(code), holidays: officialOnly(countries[code]) }))
+}));
 console.log(`${Object.keys(countries).length} países, años ${years.join(", ")}`);
 console.log(Object.entries(countries).map(([c, v]) => `${c}:${v.holidays.length}`).join(" "));

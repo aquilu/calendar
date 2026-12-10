@@ -66,13 +66,31 @@
 
   // opts: { code, countryName, holidays, stamp? }
   function buildICS(opts) {
-    var stamp = opts.stamp || stampNow();
+    return buildCalendar("Feriados " + opts.countryName, [opts], opts.stamp, false);
+  }
+
+  // Un solo calendario con varios países; cada título lleva bandera y país.
+  // opts: { name, countries: [{ code, countryName, flag?, holidays }], stamp? }
+  function buildCombinedICS(opts) {
+    return buildCalendar(opts.name, opts.countries, opts.stamp, true);
+  }
+
+  function buildCalendar(calName, groups, stampOpt, prefixed) {
+    var stamp = stampOpt || stampNow();
     var lines = [
       "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//feriados-america//ES",
       "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-      "X-WR-CALNAME:" + escapeText("Feriados " + opts.countryName)
+      "X-WR-CALNAME:" + escapeText(calName)
     ];
-    opts.holidays.forEach(function (h) {
+    var events = [];
+    groups.forEach(function (g) {
+      g.holidays.forEach(function (h) { events.push({ g: g, h: h }); });
+    });
+    // Con varios países se intercalan por fecha; con uno se respeta el orden recibido.
+    if (groups.length > 1) events.sort(function (a, b) { return a.h.date < b.h.date ? -1 : a.h.date > b.h.date ? 1 : 0; });
+    events.forEach(function (ev) {
+      var h = ev.h, opts = ev.g;
+      var prefix = prefixed ? (opts.flag ? opts.flag + " " : "") + opts.countryName + ": " : "";
       var regional = !h.global;
       var desc = h.name + (regional && h.counties && h.counties.length
         ? "\nRegional: " + h.counties.join(", ") : "");
@@ -82,7 +100,7 @@
         "DTSTAMP:" + stamp,
         "DTSTART;VALUE=DATE:" + compact(h.date),
         "DTEND;VALUE=DATE:" + nextDay(h.date),
-        "SUMMARY:" + escapeText(h.localName + (regional ? " (regional)" : "")),
+        "SUMMARY:" + escapeText(prefix + h.localName + (regional ? " (regional)" : "")),
         "DESCRIPTION:" + escapeText(desc),
         "TRANSP:TRANSPARENT",
         "END:VEVENT"
@@ -92,7 +110,7 @@
     return lines.map(fold).join("\r\n") + "\r\n";
   }
 
-  var api = { normalize: normalize, buildICS: buildICS, fold: fold, escapeText: escapeText };
+  var api = { normalize: normalize, buildICS: buildICS, buildCombinedICS: buildCombinedICS, fold: fold, escapeText: escapeText };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CalendarICS = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

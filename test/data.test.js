@@ -126,3 +126,18 @@ test("el .ics publicado de cada país base trae solo los feriados oficiales", ()
   // Panamá: el lunes de Carnaval (no oficial) no debe estar en la suscripción.
   assert.ok(!fs.readFileSync(path.join(root, "ics", "PA.ics"), "utf8").includes("Lunes de Carnaval"));
 });
+
+test("ics/todos.ics une los 7 países base, cada feriado oficial con su país en el título", () => {
+  const ics = fs.readFileSync(path.join(root, "ics", "todos.ics"), "utf8");
+  const total = DEFAULT_LAYERS.reduce((n, c) => n + off(c).length, 0);
+  assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, total);
+  assert.match(ics, /X-WR-CALNAME:Feriados de América/);
+  const unfolded = ics.replace(/\r\n /g, "");
+  // El mismo 1 de enero aparece una vez por país, distinguible en el título.
+  for (const c of DEFAULT_LAYERS) {
+    assert.ok(unfolded.includes("SUMMARY:" + require("../src/countries.js").flag(c) + " " + data.countries[c].name + ": "), "falta prefijo de " + c);
+  }
+  const uids = unfolded.match(/^UID:.*$/gm);
+  assert.equal(new Set(uids).size, uids.length);
+  assert.ok(!unfolded.includes("Lunes de Carnaval"));
+});

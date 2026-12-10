@@ -260,13 +260,53 @@
     item("Quitar capa", function () { state.layers.splice(state.layers.indexOf(l), 1); update(); });
     openPopover(anchor, box, "Opciones de " + cname(l.code));
   }
-  function downloadICS(code) {
-    var text = ICS.buildICS({ code: code, countryName: cname(code), holidays: holidaysOf(code, null) });
+  function openSubscribeAll(anchor) {
+    var box = el("div", "menu");
+    var base = C.DEFAULT_LAYERS.filter(has);
+    box.append(el("p", "menu-note", "Un solo calendario con los feriados oficiales de " +
+      base.map(cname).join(", ") + ". Cada evento lleva la bandera y el país en el título."));
+    function item(text, fn) {
+      var b = btn("menu-item", text);
+      b.addEventListener("click", function () { closePopover(); fn(); });
+      box.append(b);
+    }
+    function link(text, href, blank) {
+      var a = el("a", "menu-item", text); a.href = href;
+      if (blank) { a.target = "_blank"; a.rel = "noopener"; }
+      a.addEventListener("click", function () { closePopover(true); });
+      box.append(a);
+    }
+    if (HOSTED) {
+      link("Agregar a Google Calendar", gcalUrl("todos"), true);
+      link("Abrir en Apple Calendar u Outlook", subUrl("todos").replace(/^https?:\/\//, "webcal://"));
+      item("Copiar enlace de suscripción", function () { copy(subUrl("todos"), "Enlace de suscripción copiado"); });
+    } else {
+      box.append(el("p", "menu-note", "Los enlaces de suscripción funcionan cuando la página está publicada."));
+    }
+    box.append(el("div", "menu-sep"));
+    item("Descargar .ics de las capas visibles", downloadVisible);
+    box.append(el("p", "menu-note", "Si prefieres colores distintos por país, suscríbete a cada capa desde su menú ⋮."));
+    openPopover(anchor, box, "Suscribirse a todos");
+  }
+  function downloadVisible() {
+    var vis = state.layers.filter(function (l) { return l.visible; });
+    if (!vis.length) { toast("No hay capas visibles"); return; }
+    var text = ICS.buildCombinedICS({
+      name: "Feriados de América",
+      countries: vis.map(function (l) { return { code: l.code, countryName: cname(l.code), flag: C.flag(l.code), holidays: holidaysOf(l.code, null) }; })
+    });
+    saveFile(text, "feriados-america-" + MIN + "-" + MAX + ".ics");
+  }
+  function saveFile(text, name) {
     var a = el("a");
     a.href = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" }));
-    a.download = "feriados-" + code + "-" + MIN + "-" + MAX + ".ics";
+    a.download = name;
     document.body.append(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function downloadICS(code) {
+    saveFile(ICS.buildICS({ code: code, countryName: cname(code), holidays: holidaysOf(code, null) }),
+      "feriados-" + code + "-" + MIN + "-" + MAX + ".ics");
   }
 
   // ---------- piezas ----------
@@ -506,6 +546,7 @@
   document.querySelectorAll(".views button").forEach(function (b) {
     b.addEventListener("click", function () { state.view = b.dataset.view; update(); });
   });
+  $("sub-all").addEventListener("click", function () { openSubscribeAll($("sub-all")); });
   $("view-select").addEventListener("change", function (e) { state.view = e.target.value; update(); });
   $("share").addEventListener("click", function () { save(); copy(location.href, "Enlace de esta vista copiado"); });
   $("show-all").addEventListener("change", function (e) { state.showAll = e.target.checked; update(); });

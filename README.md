@@ -12,7 +12,8 @@ Abre `index.html` en el navegador (funciona también sin servidor) o la versión
 - **Feriados:** al hacer clic en uno se ve el detalle (país, nombre en inglés, si es oficial). Si en un día hay más de los que caben, aparece "N más". En la vista Año, un día compartido por varios países se pinta con sus colores en porciones.
 - **Incluir regionales y no oficiales:** muestra también los feriados de algunos estados (EE. UU.), los bancarios y escolares (por ejemplo, el Jueves y el Viernes Santo en México) y los conmemorativos. Se ven sin relleno, solo con el punto o el borde de color.
 - **Compartir una vista:** la dirección guarda vista, mes y capas (por ejemplo `#/mes/2027-03/MX,CO,PA`); el botón de enlace la copia.
-- **Suscribirse (en la versión publicada):** el menú ⋮ da el enlace `…/ics/MX.ics` y un botón "Agregar a Google Calendar". La suscripción trae solo los feriados oficiales y se actualiza sola cuando se publican datos nuevos. En `ics/` están los de los 55 países.
+- **Suscribirse a todos:** el botón del panel izquierdo da un solo calendario (`ics/todos.ics`) con los 7 países base; cada evento lleva la bandera y el país en el título. También descarga un `.ics` con las capas visibles.
+- **Suscribirse por país (en la versión publicada):** el menú ⋮ da el enlace `…/ics/MX.ics` y un botón "Agregar a Google Calendar". La suscripción trae solo los feriados oficiales y se actualiza sola cuando se publican datos nuevos. En `ics/` están los de los 55 países.
 
 ## Publicar en GitHub Pages
 
