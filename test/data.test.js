@@ -1,0 +1,128 @@
+// Revisa los datos descargados (correr antes: npm run fetch).
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { DEFAULT_LAYERS } = require("../src/countries.js");
+
+const root = path.join(__dirname, "..");
+const data = JSON.parse(fs.readFileSync(path.join(root, "data/holidays.json"), "utf8"));
+const official = h => h.global && h.types.includes("Public");
+
+test("los 7 países base tienen feriados oficiales en 2027, 2028 y 2029", () => {
+  assert.deepEqual(data.years, [2027, 2028, 2029]);
+  for (const code of DEFAULT_LAYERS) {
+    for (const y of data.years) {
+      const n = data.countries[code].holidays.filter(h => h.date.startsWith(String(y)) && official(h)).length;
+      assert.ok(n >= 6, code + " " + y + ": solo " + n + " feriados");
+    }
+  }
+});
+
+test("Colombia 2027 coincide con calendario-colombia.com (ley Emiliani)", () => {
+  const co = data.countries.CO.holidays.filter(h => h.date.startsWith("2027") && official(h));
+  assert.equal(co.length, 19);
+  assert.ok(co.some(h => h.date === "2027-01-11" && /Reyes/.test(h.localName)));
+  assert.ok(co.some(h => h.date === "2027-03-22" && /San José/.test(h.localName)));
+  assert.ok(co.some(h => h.date === "2027-11-15" && /Cartagena/.test(h.localName)));
+});
+
+const off = code => data.countries[code].holidays.filter(official);
+const dates = (code, year) => off(code).filter(h => h.date.startsWith(String(year))).map(h => h.date);
+
+test("México no traslada feriados (LFT art. 74; calendarr.com 2027)", () => {
+  const mx27 = dates("MX", 2027);
+  assert.ok(mx27.includes("2027-05-01"), "falta el 1 de mayo de 2027");
+  assert.ok(!mx27.includes("2027-04-30"), "el 30 de abril no es feriado");
+  assert.ok(!mx27.includes("2027-12-31"), "el 31 de diciembre no es feriado");
+  assert.ok(dates("MX", 2028).includes("2028-01-01"), "falta el 1 de enero de 2028");
+  for (const y of [2027, 2028, 2029]) assert.equal(dates("MX", y).length, 7, "MX " + y);
+});
+
+test("Costa Rica 2027 coincide con la carta oficial del MTSS (12 feriados)", () => {
+  assert.deepEqual(dates("CR", 2027), [
+    "2027-01-01", "2027-03-25", "2027-03-26", "2027-04-11", "2027-05-01", "2027-07-25",
+    "2027-08-02", "2027-08-15", "2027-08-31", "2027-09-15", "2027-12-01", "2027-12-25"]);
+  for (const y of [2028, 2029]) assert.ok(dates("CR", y).includes(y + "-08-31"), "CR " + y + " sin 31 de agosto");
+});
+
+test("Guatemala traslada el Día del Ejército al lunes (Decreto 19-2018)", () => {
+  assert.ok(dates("GT", 2027).includes("2027-06-28"));
+  assert.ok(dates("GT", 2028).includes("2028-07-03"));
+  assert.ok(dates("GT", 2029).includes("2029-07-02"));
+  for (const y of [2027, 2028, 2029]) {
+    assert.ok(!dates("GT", y).includes(y + "-06-30"), "GT " + y + " todavía con 30 de junio");
+    assert.ok(!off("GT").some(h => /Resurrección/.test(h.localName)), "el Domingo de Resurrección no es asueto");
+  }
+});
+
+test("Panamá según la Gaceta Oficial: 4 de noviembre solo sector público; 9 de enero = Soberanía Nacional", () => {
+  // Decreto Ejecutivo 27 de 2026 (Gaceta 30635 B): feriado solo para oficinas públicas, declarado año a año.
+  assert.ok(!off("PA").some(h => /Símbolos/.test(h.localName)), "el 4 de noviembre no es feriado general");
+  assert.ok(data.countries.PA.holidays.some(h => /Símbolos/.test(h.localName)), "debe seguir visible como no oficial");
+  // Resolución SBP-ADM-R-2026-00003 (Gaceta 30475 B) lo llama Día de la Soberanía Nacional.
+  const jan9 = off("PA").filter(h => /Soberanía Nacional/.test(h.localName));
+  assert.equal(jan9.length, 3, "9 de enero con su nombre oficial en los 3 años");
+});
+
+test("Panamá: art. 46 del Código de Trabajo (Ley 70 de 2007 reformada por Ley 118 de 2013)", () => {
+  const pa = y => dates("PA", y);
+  // 28 de noviembre: mar/mié -> lunes anterior; jue/vie -> lunes siguiente.
+  assert.ok(pa(2028).includes("2028-11-27") && !pa(2028).includes("2028-11-28"), "28 nov 2028 (martes) -> lunes 27");
+  assert.ok(pa(2029).includes("2029-11-26") && !pa(2029).includes("2029-11-28"), "28 nov 2029 (miércoles) -> lunes 26");
+  // 9 de enero: no se varía la fecha.
+  assert.ok(pa(2028).includes("2028-01-09") && !pa(2028).includes("2028-01-10"), "9 ene 2028 se queda en su fecha");
+  assert.ok(pa(2029).includes("2029-01-09"), "9 ene 2029 (miércoles) no se traslada");
+});
+
+test("Panamá: solo el martes de Carnaval es feriado por ley", () => {
+  assert.ok(!off("PA").some(h => h.localName === "Lunes de Carnaval"));
+  assert.equal(off("PA").filter(h => h.localName === "Martes de Carnaval").length, 3);
+  assert.ok(data.countries.PA.holidays.some(h => h.localName === "Lunes de Carnaval"), "el lunes debe seguir visible como no oficial");
+});
+
+// Verificación 2028-2029 contra fuentes externas (ver README).
+const expected = {
+  CO: { src: "calendario-colombia.com", 2028: ["01-01","01-10","03-20","04-13","04-14","05-01","05-29","06-19","06-26","07-03","07-10","07-20","08-07","08-21","10-16","11-06","11-13","12-08","12-25"],
+        2029: ["01-01","01-08","03-19","03-29","03-30","05-01","05-14","06-04","06-11","07-02","07-09","07-20","08-07","08-20","10-15","11-05","11-12","12-08","12-25"] },
+  MX: { src: "calendarr.com", 2028: ["01-01","02-07","03-20","05-01","09-16","11-20","12-25"], 2029: ["01-01","02-05","03-19","05-01","09-16","11-19","12-25"] },
+  US: { src: "opm.gov", 2028: ["01-17","02-21","05-29","06-19","07-04","09-04","10-09","11-10","11-23","12-25"], 2029: ["01-01","01-15","02-19","05-28","06-19","07-04","09-03","10-08","11-12","11-22","12-25"] },
+  NI: { src: "timeanddate.com", 2028: ["01-01","01-18","02-02","02-21","04-13","04-14","05-01","05-30","07-19","09-14","09-15","11-08","12-08","12-25"],
+        2029: ["01-01","01-18","02-02","02-21","03-29","03-30","05-01","05-30","07-19","09-14","09-15","11-08","12-08","12-25"] },
+  GT: { src: "timeanddate.com", 2028: ["01-01","04-13","04-14","04-15","05-01","07-03","09-15","10-20","11-01","12-24","12-25","12-31"],
+        2029: ["01-01","03-29","03-30","03-31","05-01","07-02","09-15","10-20","11-01","12-24","12-25","12-31"] },
+  CR: { src: "timeanddate.com + MTSS (31 ago)", 2028: ["01-01","04-11","04-13","04-14","05-01","07-25","08-02","08-15","08-31","09-15","12-01","12-25"],
+        2029: ["01-01","03-29","03-30","04-11","05-01","07-25","08-02","08-15","08-31","09-15","12-01","12-25"] },
+};
+for (const [code, e] of Object.entries(expected)) {
+  for (const y of [2028, 2029]) {
+    test(code + " " + y + " coincide con " + e.src, () => {
+      assert.deepEqual(dates(code, y), e[y].map(d => y + "-" + d));
+    });
+  }
+}
+
+test("Guatemala: Nochebuena y Fin de Año se marcan como medio día", () => {
+  const gt = off("GT");
+  for (const y of [2027, 2028, 2029]) {
+    assert.equal(gt.find(h => h.date === y + "-12-24").localName, "Nochebuena (desde mediodía)");
+    assert.equal(gt.find(h => h.date === y + "-12-31").localName, "Fin de Año (desde mediodía)");
+  }
+});
+
+test("Guatemala y Honduras quedan con nombres en español", () => {
+  for (const code of ["GT", "HN"]) {
+    const english = data.countries[code].holidays.filter(h => /\b(Day|Friday|Saturday|Eve)\b/.test(h.localName));
+    assert.deepEqual(english.map(h => h.localName), [], code);
+  }
+});
+
+test("el .ics publicado de cada país base trae solo los feriados oficiales", () => {
+  for (const code of DEFAULT_LAYERS) {
+    const ics = fs.readFileSync(path.join(root, "ics", code + ".ics"), "utf8");
+    const events = (ics.match(/BEGIN:VEVENT/g) || []).length;
+    assert.equal(events, off(code).length, code);
+  }
+  // Panamá: el lunes de Carnaval (no oficial) no debe estar en la suscripción.
+  assert.ok(!fs.readFileSync(path.join(root, "ics", "PA.ics"), "utf8").includes("Lunes de Carnaval"));
+});

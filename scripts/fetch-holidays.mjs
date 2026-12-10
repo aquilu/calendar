@@ -1,0 +1,80 @@
+// Descarga los feriados de los países de América desde Nager.Date
+// y escribe data/holidays.json, data/holidays.js (para la app) e ics/<PAÍS>.ics
+// (solo feriados oficiales: son los archivos que se publican para suscribirse).
+// Uso: node scripts/fetch-holidays.mjs [añoInicio] [añoFin]
+import { mkdir, writeFile, readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const require = createRequire(import.meta.url);
+const { NAMES } = require("../src/countries.js");
+const { normalize, buildICS } = require("../src/ics.js");
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const API = "https://date.nager.at/api/v3";
+const from = Number(process.argv[2] || 2027);
+const to = Number(process.argv[3] || 2029);
+const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+async function getJSON(url, tries = 4) {
+  for (let i = 1; ; i++) {
+    let res;
+    try { res = await fetch(url); }
+    catch (e) {
+      if (i >= tries) throw new Error(`${url} -> ${e.cause?.code || e.message}`);
+      await new Promise(r => setTimeout(r, 1000 * i));
+      continue;
+    }
+    if (res.status === 204 || res.status === 404) return [];
+    if (res.ok) return res.json();
+    if (i >= tries) throw new Error(`${url} -> HTTP ${res.status}`);
+    await new Promise(r => setTimeout(r, 500 * i));
+  }
+}
+
+const available = new Set((await getJSON(`${API}/AvailableCountries`)).map(c => c.countryCode));
+const codes = Object.keys(NAMES).filter(c => available.has(c));
+
+// Correcciones manuales opcionales: data/overrides.json
+// { "GT": { "rename": {"Good Friday": "Viernes Santo"}, "retype": {"Lunes de Carnaval": ["Optional"]},
+//           "add": [{date, localName, name, global:true, types:["Public"]}], "remove": ["2027-01-11"] } }
+// remove quita todo lo que la API trae en esa fecha; luego se aplica add.
+let overrides = {};
+try { overrides = JSON.parse(await readFile(path.join(ROOT, "data/overrides.json"), "utf8")); } catch {}
+
+const countries = {};
+const queue = codes.flatMap(code => years.map(year => ({ code, year })));
+const raw = {};
+await Promise.all(Array.from({ length: 6 }, async () => {
+  while (queue.length) {
+    const { code, year } = queue.shift();
+    const list = await getJSON(`${API}/PublicHolidays/${year}/${code}`);
+    (raw[code] ||= []).push(...list);
+  }
+}));
+
+for (const code of codes) {
+  const ov = overrides[code] || {};
+  const removed = new Set(ov.remove || []);
+  const rename = ov.rename || {};
+  const retype = ov.retype || {};
+  const list = (raw[code] || []).filter(h => !removed.has(h.date))
+    .map(h => (rename[h.localName] ? { ...h, localName: rename[h.localName] } : h))
+    .map(h => (retype[h.localName] ? { ...h, types: retype[h.localName] } : h))
+    .concat((ov.add || []).filter(h => years.includes(Number(h.date.slice(0, 4)))));
+  const holidays = normalize(list);
+  if (holidays.length) countries[code] = { name: NAMES[code], holidays };
+}
+
+const data = { source: "Nager.Date (date.nager.at)", generated: new Date().toISOString(), years, countries };
+await mkdir(path.join(ROOT, "data"), { recursive: true });
+await mkdir(path.join(ROOT, "ics"), { recursive: true });
+await writeFile(path.join(ROOT, "data/holidays.json"), JSON.stringify(data, null, 1));
+await writeFile(path.join(ROOT, "data/holidays.js"), "window.HOLIDAY_DATA = " + JSON.stringify(data) + ";\n");
+for (const [code, c] of Object.entries(countries)) {
+  const ics = buildICS({ code, countryName: c.name, holidays: c.holidays.filter(h => h.global && h.types.includes("Public")) });
+  await writeFile(path.join(ROOT, `ics/${code}.ics`), ics);
+}
+console.log(`${Object.keys(countries).length} países, años ${years.join(", ")}`);
+console.log(Object.entries(countries).map(([c, v]) => `${c}:${v.holidays.length}`).join(" "));

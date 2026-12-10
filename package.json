@@ -1,0 +1,10 @@
+{
+  "name": "feriados-america",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calendario de feriados por capas para países de América",
+  "scripts": {
+    "fetch": "node scripts/fetch-holidays.mjs",
+    "test": "node --test test/*.test.js"
+  }
+}

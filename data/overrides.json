@@ -1,0 +1,224 @@
+{
+  "_doc": "Correcciones manuales por país. rename: nombre local de la API -> nombre correcto. retype: nombre local -> tipos (Public = oficial). remove: fechas a quitar (YYYY-MM-DD; quita todo lo de esa fecha). add: feriados extra {date, localName, name, global, types, _fuente}.",
+  "GT": {
+    "rename": {
+      "New Year's Day": "Año Nuevo",
+      "Maundy Thursday": "Jueves Santo",
+      "Good Friday": "Viernes Santo",
+      "Holy Saturday": "Sábado Santo",
+      "Easter Sunday": "Domingo de Resurrección",
+      "International Workers' Day": "Día del Trabajo",
+      "Army Day": "Día del Ejército",
+      "Independence Day": "Día de la Independencia",
+      "Revolution Day": "Día de la Revolución",
+      "All Saints' Day": "Día de Todos los Santos",
+      "Christmas Eve": "Nochebuena (desde mediodía)",
+      "Christmas Day": "Navidad",
+      "New Year's Eve": "Fin de Año (desde mediodía)"
+    },
+    "remove": [
+      "2027-06-30",
+      "2028-06-30",
+      "2029-06-30",
+      "2027-03-28",
+      "2028-04-16",
+      "2029-04-01"
+    ],
+    "_nota": "Día del Ejército se traslada al lunes según el Decreto 19-2018 (mar/mié -> lunes anterior; jue-dom -> lunes siguiente). El Domingo de Resurrección no está en el art. 127 del Código de Trabajo.",
+    "add": [
+      {
+        "date": "2027-06-28",
+        "localName": "Día del Ejército",
+        "name": "Army Day",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ],
+        "_fuente": "livinginguatemala.com/es/feriados-2027 y jibble.io (Decreto 19-2018)"
+      },
+      {
+        "date": "2028-07-03",
+        "localName": "Día del Ejército",
+        "name": "Army Day",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ],
+        "_fuente": "Decreto 19-2018 (30 jun 2028 es viernes)"
+      },
+      {
+        "date": "2029-07-02",
+        "localName": "Día del Ejército",
+        "name": "Army Day",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ],
+        "_fuente": "Decreto 19-2018 (30 jun 2029 es sábado)"
+      }
+    ]
+  },
+  "HN": {
+    "rename": {
+      "New Year's Day": "Año Nuevo",
+      "Good Friday": "Viernes Santo",
+      "Holy Saturday": "Sábado Santo",
+      "America's Day": "Día de las Américas",
+      "Labour Day": "Día del Trabajo",
+      "Independence Day": "Día de la Independencia",
+      "Francisco Morazán's Day/Soldier's Day": "Día de Francisco Morazán / Día del Soldado",
+      "Columbus Day": "Día de la Raza",
+      "Army Day": "Día de las Fuerzas Armadas"
+    }
+  },
+  "CU": {
+    "rename": {
+      "Good Friday": "Viernes Santo"
+    }
+  },
+  "PY": {
+    "rename": {
+      "New Year's Day": "Año Nuevo"
+    }
+  },
+  "MX": {
+    "_nota": "La Ley Federal del Trabajo (art. 74) no traslada feriados que caen en fin de semana; la API sí los movía.",
+    "remove": [
+      "2027-04-30",
+      "2027-12-31"
+    ],
+    "add": [
+      {
+        "date": "2027-05-01",
+        "localName": "Día del Trabajo",
+        "name": "Labour Day",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ],
+        "_fuente": "calendarr.com/mexico/calendario-2027"
+      },
+      {
+        "date": "2028-01-01",
+        "localName": "Año Nuevo",
+        "name": "New Year's Day",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ],
+        "_fuente": "LFT art. 74"
+      }
+    ]
+  },
+  "CR": {
+    "_nota": "Día de la Persona Negra y la Cultura Afrocostarricense, feriado de pago no obligatorio. Carta MTSS CARTA-FP-MTSS-DAJ-DALR-566-2026 (feriados 2027).",
+    "add": [
+      {
+        "date": "2027-08-31",
+        "localName": "Día de la Persona Negra y la Cultura Afrocostarricense",
+        "name": "Day of the Black Person and Afro-Costa Rican Culture",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ],
+        "_fuente": "mtss.go.cr feriados_calendario_2027.pdf"
+      },
+      {
+        "date": "2028-08-31",
+        "localName": "Día de la Persona Negra y la Cultura Afrocostarricense",
+        "name": "Day of the Black Person and Afro-Costa Rican Culture",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ],
+        "_fuente": "mtss.go.cr feriados_calendario_2027.pdf"
+      },
+      {
+        "date": "2029-08-31",
+        "localName": "Día de la Persona Negra y la Cultura Afrocostarricense",
+        "name": "Day of the Black Person and Afro-Costa Rican Culture",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ],
+        "_fuente": "mtss.go.cr feriados_calendario_2027.pdf"
+      }
+    ]
+  },
+  "PA": {
+    "_nota": "Verificado en la Gaceta Oficial (dic. 2026). Lunes y miércoles de Carnaval: cierre solo de oficinas públicas por decreto (Decreto Ejecutivo 3 de 2026), con horas compensadas; el feriado es el martes. 4 de noviembre (Símbolos de la Nación): feriado solo para oficinas públicas, declarado cada año por decreto (Decreto Ejecutivo 27 de 2026). 9 de enero: Día de la Soberanía Nacional (Resolución SBP-ADM-R-2026-00003). Art. 46 del Código de Trabajo, según la Ley 70 de 2007 reformada por la Ley 118 de 2013 (LEGISPAN y Gaceta 27443-A): el 28 de noviembre se traslada automáticamente (mar/mié al lunes anterior; jue/vie al lunes siguiente) y el 9 de enero se conmemora sin variar la fecha. Los feriados en domingo pasan al lunes por decreto (p. ej. Decreto Ejecutivo 329 de 2017).",
+    "rename": {
+      "Día de los Mártires": "Día de la Soberanía Nacional (Día de los Mártires)"
+    },
+    "retype": {
+      "Lunes de Carnaval": [
+        "Optional"
+      ]
+    },
+    "remove": [
+      "2028-01-10",
+      "2028-11-28",
+      "2029-11-28"
+    ],
+    "add": [
+      {
+        "date": "2028-01-09",
+        "localName": "Día de la Soberanía Nacional (Día de los Mártires)",
+        "name": "Martyrs' Day",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2028-11-27",
+        "localName": "Independencia de Panamá de España (descanso del 28 de noviembre)",
+        "name": "Independence from Spain (observed)",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2028-11-28",
+        "localName": "Independencia de Panamá de España (se descansa el lunes 27)",
+        "name": "Independence from Spain",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Observance"
+        ]
+      },
+      {
+        "date": "2029-11-26",
+        "localName": "Independencia de Panamá de España (descanso del 28 de noviembre)",
+        "name": "Independence from Spain (observed)",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Public"
+        ]
+      },
+      {
+        "date": "2029-11-28",
+        "localName": "Independencia de Panamá de España (se descansa el lunes 26)",
+        "name": "Independence from Spain",
+        "global": true,
+        "counties": null,
+        "types": [
+          "Observance"
+        ]
+      }
+    ]
+  }
+}
