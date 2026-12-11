@@ -6,6 +6,10 @@ Cada cambio publicado sube la versión en `package.json` y agrega su sección ar
 
 ## [Sin publicar]
 
+## [1.3.3] - 2026-12-10
+### Agregado
+- Licencia MIT (`LICENSE`, `package.json` y sección en el README).
+
 ## [1.3.2] - 2026-12-10
 ### Agregado
 - README: guía "Instalar en tu empresa" (servidores, intranet y suscripción, personalización, actualización anual).

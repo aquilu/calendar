@@ -10,9 +10,10 @@
 
 <p align="center">
   <a href="https://aquilu.github.io/calendar/"><img src="https://img.shields.io/badge/en%20vivo-GitHub%20Pages-1a73e8?style=for-the-badge" alt="En vivo en GitHub Pages"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.3.2-0b8043?style=for-the-badge" alt="Versión 1.3.2">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.3.3-0b8043?style=for-the-badge" alt="Versión 1.3.3">
   <img src="https://img.shields.io/badge/pa%C3%ADses-55-f4511e?style=for-the-badge" alt="55 países">
   <img src="https://img.shields.io/badge/dependencias-0-8e24aa?style=for-the-badge" alt="Cero dependencias">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-616161?style=for-the-badge" alt="Licencia MIT"></a>
 </p>
 
 <p align="center">
@@ -355,5 +356,9 @@ A las instituciones que publican sus normas para que cualquiera las consulte: la
 A los sitios que ayudaron a cotejar año por año: calendario-colombia.com, calendarr.com, timeanddate.com, jibble.io, livinginguatemala.com, El Heraldo, La Prensa, elsalvador.com y El Mundo.
 
 Y a ti, que encontraste ese feriado que faltaba. 🎉
+
+## 📄 Licencia
+
+[MIT](LICENSE) © 2026 aquilu. Puedes usarlo, modificarlo e instalarlo en tu empresa, también con fines comerciales, siempre que conserves el aviso de licencia. Los datos base vienen de [Nager.Date](https://github.com/nager/Nager.Date), también con licencia MIT. Los feriados se ofrecen como referencia: para decisiones legales o de nómina, confirma con la fuente oficial de cada país.
 
 <p align="center"><strong>Feriados de América</strong> · hecho para planear mejor el trabajo entre países 🌎</p>
