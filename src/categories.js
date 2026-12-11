@@ -7,7 +7,7 @@
   // El orden importa: la primera regla que coincide gana.
   var RULES = [
     ["patria", /Morazán/i],
-    ["civica", /Juneteenth|New Year|Labou?r|Workers|Mother|Father|Thanksgiving|Martin Luther King|Memorial|Veterans|Columbus|America's Day|Carnival|Black Person|Reconciliation|Presidents|Rubén Darío|Army Abolition|Cultural Diversity|August (Monday|Thursday)|Kadooment|Agrarian|Armistice|Remembrance Day|Boxing Day|Emancipation|Abolition|Carnaval/i],
+    ["civica", /Juneteenth|New Year|Labou?r|Workers|Mother|Father|Thanksgiving|Martin Luther King|Memorial|Veterans|Columbus|America's Day|Carnival|Black Person|Reconciliation|Transmission|Inauguration|Presidents|Rubén Darío|Army Abolition|Cultural Diversity|August (Monday|Thursday)|Kadooment|Agrarian|Armistice|Remembrance Day|Boxing Day|Emancipation|Abolition|Carnaval/i],
     ["religiosa", /Good Friday|Maundy|Holy (Thursday|Saturday)|Easter|Christmas|Immaculate|Assumption|Corpus Christi|Sacred Heart|Saint|All Saints|All Souls|Our Lady|Divine Savio(u)?r|Epiphany|Ascension|Virgin|Whit Monday|Pentecost|St\. |Prayer|Holy Week|Shrove|Ash Wednesday|Guadalupe|Mercy|Rosary|Patron/i],
     ["patria", /Independence|Revolution|Battle|Army|Soldier|Sovereignty|Constitution|Martyrs|Separation|Liberation|Shout in|Juárez|Sandino|Fonseca|Santamaría|Annexation|Cartagena|Mourning|Declaration|Heroes|National Day|Flag|Anthem|Victory|Güemes|Truth and Justice|Croes|Barrow|Webster|Anguilla Day|Bermuda Day|Discovery|Republic|Liberator|Bolívar|Restoration|Duarte|Malvinas|San Martín|Belgrano|Navy|Glories|Tiradentes|Proclamation|Patriot|Bastille|Commonwealth/i]
   ];

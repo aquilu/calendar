@@ -19,6 +19,8 @@
   var TYPE_ES = { Public: "oficial", Bank: "bancario", School: "escolar", Authorities: "gobierno", Optional: "opcional", Observance: "conmemorativo" };
   var VIEWS = { mes: true, ano: true, agenda: true };
   var YEARS = DATA.years, MIN = YEARS[0], MAX = YEARS[YEARS.length - 1];
+  var VERIFIED = DATA.verified || YEARS;
+  var CALC_TEXT = "fechas calculadas con las reglas vigentes de cada país; pendientes de verificar con fuentes oficiales.";
   var HOSTED = /^https?:$/.test(location.protocol);
   var SVG_KEBAB = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>';
   var SVG_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -244,6 +246,11 @@
       : "Todo el día" + (tz ? " · zona " + tz : l.code === "US" ? " · varias zonas horarias" : "");
     r5.append(el("span", "ev-icon", "🕒"), el("span", null, zoneText));
     box.append(r1, r2, r3, r4, r5);
+    if (h.calculated) {
+      var r6 = el("div", "ev-row");
+      r6.append(el("span", "ev-icon", "ⓘ"), el("span", "ev-sub", "Fecha calculada: " + CALC_TEXT.replace(/^fechas calculadas /, "")));
+      box.append(r6);
+    }
     openPopover(anchor, box, h.localName);
   }
   function openDay(anchor, date, items) {
@@ -581,6 +588,12 @@
     if (state.view === "ano") renderYear(view, idx);
     else if (state.view === "agenda") renderAgenda(view, idx);
     else renderMonth(view, idx);
+    if (VERIFIED.indexOf(state.year) === -1) {
+      var note = el("div", "notice");
+      note.setAttribute("role", "note");
+      note.append(el("span", "notice-icon", "ⓘ"), el("span", null, state.year + ": " + CALC_TEXT));
+      view.prepend(note);
+    }
   }
 
   // ---------- controles ----------

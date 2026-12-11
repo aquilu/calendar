@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://aquilu.github.io/calendar/"><img src="https://img.shields.io/badge/en%20vivo-GitHub%20Pages-1a73e8?style=for-the-badge" alt="En vivo en GitHub Pages"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.3.3-0b8043?style=for-the-badge" alt="Versión 1.3.3">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.4.0-0b8043?style=for-the-badge" alt="Versión 1.4.0">
   <img src="https://img.shields.io/badge/pa%C3%ADses-55-f4511e?style=for-the-badge" alt="55 países">
   <img src="https://img.shields.io/badge/dependencias-0-8e24aa?style=for-the-badge" alt="Cero dependencias">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-616161?style=for-the-badge" alt="Licencia MIT"></a>
@@ -21,6 +21,7 @@
   <a href="#suscribirse">Suscribirse</a> ·
   <a href="#como-funciona">Cómo funciona</a> ·
   <a href="#verificacion">Fuentes</a> ·
+  <a href="#anios">Años nuevos</a> ·
   <a href="#instalar">Instalar en tu empresa</a> ·
   <a href="CHANGELOG.md">Cambios</a>
 </p>
@@ -63,7 +64,8 @@ open index.html          # funciona directo desde el archivo, sin servidor
 - **Enlaces que recuerdan la vista.** `#/mes/2027-03/MX,CO,PA` abre marzo con esos tres países.
 - **Cero dependencias, cero compilación.** HTML, CSS y JavaScript. Se abre directo desde el archivo.
 - **Privado por diseño.** Sin cuentas, sin cookies, sin analítica. Tus capas se guardan solo en tu navegador.
-- **Probado.** 39 pruebas con `node --test` vigilan los datos, los `.ics` y el CHANGELOG.
+- **Años que se renuevan solos.** Las correcciones de cada país son reglas que valen para cualquier año, y cada 1 de octubre un flujo de GitHub Actions prepara el año nuevo para revisión.
+- **Probado.** 45 pruebas con `node --test` vigilan los datos, los `.ics` y el CHANGELOG.
 
 <a id="suscribirse"></a>
 
@@ -103,13 +105,15 @@ Las URL:
 
 ```
           Nager.Date API                     data/overrides.json
-   (feriados de 55 países, 2027–2029)   (correcciones con fuente oficial)
+   (feriados de 55 países, por año)     (correcciones con fuente oficial)
                  │                                   │
                  └──────────────┬────────────────────┘
                                 ▼
                  ┌───────────────────────────────┐
                  │  scripts/fetch-holidays.mjs   │
                  │  • une duplicados             │
+                 │  • aplica reglas por país     │
+                 │    (scripts/rules.cjs)        │
                  │  • aplica correcciones        │
                  │  • clasifica: patria /        │
                  │    religiosa / cívica         │
@@ -146,7 +150,10 @@ calendar/
 │   ├── holidays.json          # datos generados (legible)
 │   └── holidays.js            # los mismos datos como window.HOLIDAY_DATA
 ├── ics/                       # 55 calendarios por país + todos.ics
-├── scripts/fetch-holidays.mjs # descarga, corrige, clasifica y genera
+├── scripts/
+│   ├── fetch-holidays.mjs     # descarga, corrige, clasifica y genera
+│   └── rules.cjs              # reglas por país que valen para cualquier año
+├── .github/workflows/         # actualización anual con pull request
 ├── test/                      # node --test: datos, .ics y CHANGELOG
 ├── docs/                      # logo y capturas del README
 └── CHANGELOG.md
@@ -188,9 +195,9 @@ calendar/
 No hay CLI propia: todo son scripts de npm y Node.
 
 ```sh
-npm run fetch                               # descarga y regenera 2027–2029
-node scripts/fetch-holidays.mjs 2027 2031   # otro rango de años
-npm test                                    # 39 pruebas: datos, .ics y CHANGELOG
+npm run fetch                               # ventana móvil: año actual (desde 2027) + 3
+node scripts/fetch-holidays.mjs 2027 2031   # un rango a elección
+npm test                                    # 45 pruebas: datos, reglas, .ics y CHANGELOG
 python3 -m http.server 8765                 # servirlo en http://localhost:8765 (opcional)
 ```
 
@@ -214,6 +221,29 @@ open index.html
 3. **Regenera y prueba:** `npm run fetch` y `npm test`.
 4. **Anota:** agrega el cambio en `CHANGELOG.md` y sube la versión en `package.json`. Una prueba verifica que coincidan.
 5. **Publica:** commit y push a `main`. GitHub Pages publica en uno o dos minutos.
+
+<a id="anios"></a>
+
+## 📆 Años nuevos
+
+El calendario se renueva solo, con una persona revisando antes de publicar.
+
+- **Ventana móvil.** `npm run fetch` sin argumentos genera del año actual (desde 2027) a tres años después. Hoy: 2027–2030.
+- **Reglas, no fechas sueltas.** Lo que la fuente calcula distinto a la ley está en `scripts/rules.cjs` y se aplica a cualquier año:
+
+  | País | Regla |
+  |---|---|
+  | 🇲🇽 México | Los feriados de fecha fija no se trasladan (LFT art. 74) |
+  | 🇬🇹 Guatemala | Día del Ejército en lunes (Decreto 19-2018); sin Domingo de Resurrección |
+  | 🇭🇳 Honduras | Feriado Morazánico: primer miércoles de octubre y los dos días siguientes (Decreto 78-2015) |
+  | 🇵🇦 Panamá | 28 de noviembre según el art. 46; 9 de enero sin traslado |
+  | 🇨🇷 Costa Rica | 31 de agosto, Día de la Persona Negra (Ley 9526) |
+
+  Las pruebas revisan cada regla en **todos** los años generados. Se probaron del 2027 al 2036.
+- **Verificado o calculado.** Los años de `_verificado` en `data/overrides.json` ya se cotejaron con fuentes oficiales. Los demás se muestran con un aviso en la página y en el detalle de cada feriado, y en el `.ics` llevan la nota *"Fecha calculada"*.
+- **Cada 1 de octubre**, el flujo [Actualizar feriados](.github/workflows/actualizar-feriados.yml) genera la ventana nueva, corre las pruebas y **abre un pull request**. No publica solo: algunas fechas dependen de decretos que salen cada año. También se puede lanzar a mano desde *Actions → Actualizar feriados → Run workflow*.
+
+**Al revisar ese pull request:** coteja el año nuevo con las fuentes oficiales y, si coincide, agrégalo a `_verificado`. Luego anota el cambio en el CHANGELOG, sube la versión y une el PR. GitHub Pages publica en uno o dos minutos.
 
 <a id="instalar"></a>
 
@@ -272,16 +302,16 @@ Cada país puede tener estas claves:
 | `category` | Forzar el tipo | `"Día de las Madres": "civica"` |
 | `from` | Feriado que empieza a cierta hora | `"Nochebuena (desde mediodía)": "12:00"` |
 | `_nota` | La fuente y el porqué | texto libre |
+| `_verificado` (global) | Años ya cotejados con fuentes oficiales | `[2027, 2028, 2029]` |
+
+`remove` y `add` van fecha por fecha: úsalos para correcciones puntuales de un año. Lo que se repite cada año (un traslado por ley, un feriado nuevo) va como regla en `scripts/rules.cjs`, así sirve para los años que vengan.
 
 ```json
-"HN": {
-  "_nota": "Decreto Legislativo 78-2015: el 3, 12 y 21 de octubre se descansan el primer miércoles, jueves y viernes de octubre.",
-  "remove": ["2027-10-03", "2027-10-12", "2027-10-21"],
-  "add": [
-    { "date": "2027-10-06", "localName": "Feriado Morazánico: Día de Francisco Morazán / Día del Soldado (3 oct)",
-      "name": "Morazán Holiday: Francisco Morazán's Day/Soldier's Day",
-      "global": true, "counties": null, "types": ["Public"] }
-  ]
+"GT": {
+  "_nota": "Nombres en español y medio día en Nochebuena y Fin de Año.",
+  "rename": { "Christmas Eve": "Nochebuena (desde mediodía)" },
+  "from": { "Nochebuena (desde mediodía)": "12:00" },
+  "category": { "Nochebuena (desde mediodía)": "religiosa" }
 }
 ```
 
@@ -301,7 +331,7 @@ Cada país puede tener estas claves:
 | Panamá | Gaceta Oficial (vía BrowserOS) | Lunes de Carnaval y 4 de noviembre: solo oficinas públicas, por decreto anual (no oficiales); 9 de enero renombrado Día de la Soberanía Nacional |
 | EE. UU. | opm.gov | Coincide (11 federales, con días observados) |
 
-Para 2028 y 2029 también coinciden, año por año, los 7 países: Colombia con calendario-colombia.com; México con calendarr.com; EE. UU. con la tabla de opm.gov; Costa Rica, Guatemala, Nicaragua y Panamá con timeanddate.com. En Costa Rica se mantiene el 31 de agosto, que timeanddate.com no tiene ni en 2027 pese a la carta oficial del MTSS. En Panamá, timeanddate.com da el 4 de noviembre como feriado nacional, pero la Gaceta Oficial muestra que es un decreto anual solo para oficinas públicas (Decreto Ejecutivo 27 de 2026). Según LEGISPAN y la Gaceta, el artículo 46 del Código de Trabajo (Ley 70 de 2007, reformada por la Ley 118 de 2013) traslada siempre el 28 de noviembre (si cae martes o miércoles, al lunes anterior; si cae jueves o viernes, al lunes siguiente: 27 nov 2028 y 26 nov 2029), y deja el 9 de enero en su fecha. Los feriados que caen en domingo (por ejemplo, el 28 nov 2027) se pasan al lunes por decreto, como en 2016 y 2017.
+Desde 2030 los años se generan con las reglas de [Años nuevos](#anios) y se marcan como calculados hasta verificarlos. Para 2028 y 2029 también coinciden, año por año, los 7 países: Colombia con calendario-colombia.com; México con calendarr.com; EE. UU. con la tabla de opm.gov; Costa Rica, Guatemala, Nicaragua y Panamá con timeanddate.com. En Costa Rica se mantiene el 31 de agosto, que timeanddate.com no tiene ni en 2027 pese a la carta oficial del MTSS. En Panamá, timeanddate.com da el 4 de noviembre como feriado nacional, pero la Gaceta Oficial muestra que es un decreto anual solo para oficinas públicas (Decreto Ejecutivo 27 de 2026). Según LEGISPAN y la Gaceta, el artículo 46 del Código de Trabajo (Ley 70 de 2007, reformada por la Ley 118 de 2013) traslada siempre el 28 de noviembre (si cae martes o miércoles, al lunes anterior; si cae jueves o viernes, al lunes siguiente: 27 nov 2028 y 26 nov 2029), y deja el 9 de enero en su fecha. Los feriados que caen en domingo (por ejemplo, el 28 nov 2027) se pasan al lunes por decreto, como en 2016 y 2017.
 
 Cada corrección y su fuente están en `data/overrides.json`.
 
@@ -334,7 +364,7 @@ Cada corrección y su fuente están en `data/overrides.json`.
 - [ ] Vista para imprimir o PDF
 - [ ] Suscripción por tipo (por ejemplo, solo fechas patrias)
 - [ ] Feriados regionales de México y Brasil
-- [ ] Actualización anual automática con GitHub Actions
+- [x] Actualización anual automática con GitHub Actions
 - [ ] Clasificar los feriados que aún quedan "sin clasificar" fuera de la lista base
 
 ¿Falta un feriado o hay uno mal? Abre un issue con la fuente oficial y lo corregimos.

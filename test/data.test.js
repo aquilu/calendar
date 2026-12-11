@@ -9,8 +9,9 @@ const root = path.join(__dirname, "..");
 const data = JSON.parse(fs.readFileSync(path.join(root, "data/holidays.json"), "utf8"));
 const official = h => h.global && h.types.includes("Public");
 
-test("los países base tienen feriados oficiales en 2027, 2028 y 2029", () => {
-  assert.deepEqual(data.years, [2027, 2028, 2029]);
+test("los países base tienen feriados oficiales en cada año publicado (2027 a 2030 como mínimo)", () => {
+  for (const y of [2027, 2028, 2029, 2030]) assert.ok(data.years.includes(y), "falta " + y);
+  data.years.forEach((y, i) => i && assert.equal(y, data.years[i - 1] + 1, "años salteados"));
   for (const code of DEFAULT_LAYERS) {
     for (const y of data.years) {
       const n = data.countries[code].holidays.filter(h => h.date.startsWith(String(y)) && official(h)).length;
@@ -62,7 +63,7 @@ test("Panamá según la Gaceta Oficial: 4 de noviembre solo sector público; 9 d
   assert.ok(data.countries.PA.holidays.some(h => /Símbolos/.test(h.localName)), "debe seguir visible como no oficial");
   // Resolución SBP-ADM-R-2026-00003 (Gaceta 30475 B) lo llama Día de la Soberanía Nacional.
   const jan9 = off("PA").filter(h => /Soberanía Nacional/.test(h.localName));
-  assert.equal(jan9.length, 3, "9 de enero con su nombre oficial en los 3 años");
+  assert.equal(jan9.length, data.years.length, "9 de enero con su nombre oficial en cada año");
 });
 
 test("Panamá: art. 46 del Código de Trabajo (Ley 70 de 2007 reformada por Ley 118 de 2013)", () => {
@@ -77,7 +78,7 @@ test("Panamá: art. 46 del Código de Trabajo (Ley 70 de 2007 reformada por Ley 
 
 test("Panamá: solo el martes de Carnaval es feriado por ley", () => {
   assert.ok(!off("PA").some(h => h.localName === "Lunes de Carnaval"));
-  assert.equal(off("PA").filter(h => h.localName === "Martes de Carnaval").length, 3);
+  assert.equal(off("PA").filter(h => h.localName === "Martes de Carnaval").length, data.years.length);
   assert.ok(data.countries.PA.holidays.some(h => h.localName === "Lunes de Carnaval"), "el lunes debe seguir visible como no oficial");
 });
 
@@ -216,4 +217,67 @@ test("la versión más reciente del CHANGELOG es la de package.json", () => {
   const log = fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8");
   const first = (log.match(/^## \[(\d+\.\d+\.\d+)\]/m) || [])[1];
   assert.equal(first, pkg.version);
+});
+
+// ---- v1.4.0: reglas que valen para cualquier año ----
+const Y = data.years;
+const offY = (c, y) => off(c).filter(h => h.date.startsWith(String(y)));
+const iso = d => d.toISOString().slice(0, 10);
+const utc = (y, m, d) => new Date(Date.UTC(y, m - 1, d));
+const dow = s => new Date(s + "T00:00:00Z").getUTCDay();
+
+test("Honduras, todos los años: Feriado Morazánico = primer miércoles de octubre y los dos días siguientes", () => {
+  for (const y of Y) {
+    const w = utc(y, 10, 1); while (w.getUTCDay() !== 3) w.setUTCDate(w.getUTCDate() + 1);
+    const esperado = [0, 1, 2].map(i => iso(new Date(w.getTime() + i * 864e5)));
+    assert.deepEqual(offY("HN", y).filter(h => h.date.slice(5, 7) === "10").map(h => h.date), esperado, "HN " + y);
+  }
+});
+
+test("Guatemala, todos los años: Día del Ejército en lunes (Decreto 19-2018) y sin Domingo de Resurrección", () => {
+  for (const y of Y) {
+    const d30 = utc(y, 6, 30), w = d30.getUTCDay();
+    const shift = w === 1 ? 0 : (w === 2 || w === 3) ? -(w - 1) : (8 - w) % 7;
+    const esperado = iso(new Date(d30.getTime() + shift * 864e5));
+    const ej = offY("GT", y).filter(h => h.localName === "Día del Ejército").map(h => h.date);
+    assert.deepEqual(ej, [esperado], "GT " + y);
+    assert.equal(dow(esperado), 1);
+    assert.ok(!data.countries.GT.holidays.some(h => h.date.startsWith(String(y)) && /Resurrecci/.test(h.localName)), "GT " + y + " con Domingo de Resurrección");
+  }
+});
+
+test("Panamá, todos los años: 28 de noviembre según el art. 46 y 9 de enero sin traslado", () => {
+  for (const y of Y) {
+    const w = dow(y + "-11-28");
+    const shift = { 0: 1, 1: 0, 2: -1, 3: -2, 4: 4, 5: 3, 6: 0 }[w];
+    const esperado = iso(new Date(utc(y, 11, 28).getTime() + shift * 864e5));
+    const ind = offY("PA", y).filter(h => /Independencia de Panamá de España/.test(h.localName)).map(h => h.date);
+    assert.deepEqual(ind, [esperado], "PA 28 nov " + y);
+    assert.ok(offY("PA", y).some(h => h.date === y + "-01-09" && /Soberanía/.test(h.localName)), "PA 9 ene " + y);
+    assert.ok(!offY("PA", y).some(h => h.date === y + "-01-10"), "PA 10 ene " + y);
+  }
+});
+
+test("Costa Rica, todos los años: 31 de agosto, Día de la Persona Negra", () => {
+  for (const y of Y) assert.ok(offY("CR", y).some(h => h.date === y + "-08-31"), "CR " + y);
+});
+
+test("México, todos los años: los feriados de fecha fija no se trasladan (LFT art. 74)", () => {
+  for (const y of Y) {
+    const ds = offY("MX", y).map(h => h.date);
+    for (const md of ["01-01", "05-01", "09-16", "12-25"]) assert.ok(ds.includes(y + "-" + md), "MX " + y + "-" + md);
+    assert.ok(!ds.includes(y + "-04-30") && !ds.includes(y + "-12-31"), "MX " + y + " con traslado");
+    // 1 de octubre, Transmisión del Poder Ejecutivo Federal: cada seis años (2024, 2030…).
+    assert.equal(ds.length, 7 + (y % 6 === 2024 % 6 ? 1 : 0), "MX " + y);
+  }
+});
+
+test("los años sin verificar salen marcados como calculados, en la web y en el .ics", () => {
+  assert.deepEqual(data.verified, [2027, 2028, 2029]);
+  assert.ok(data.countries.CO.holidays.filter(h => h.date.startsWith("2030")).every(h => h.calculated === true));
+  assert.ok(data.countries.CO.holidays.filter(h => h.date.startsWith("2029")).every(h => !h.calculated));
+  const ics = fs.readFileSync(path.join(root, "ics", "CO.ics"), "utf8").replace(/\r\n /g, "");
+  const ev2030 = ics.split("BEGIN:VEVENT").filter(e => /DTSTART;VALUE=DATE:2030/.test(e));
+  assert.ok(ev2030.length > 0 && ev2030.every(e => /Fecha calculada/.test(e)), "2030 sin aviso en el .ics");
+  assert.ok(!ics.split("BEGIN:VEVENT").filter(e => /DTSTART;VALUE=DATE:2029/.test(e)).some(e => /Fecha calculada/.test(e)));
 });

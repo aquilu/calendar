@@ -110,7 +110,8 @@
       var prefix = prefixed ? (opts.flag ? opts.flag + " " : "") + opts.countryName + ": " : "";
       var regional = !h.global;
       var desc = h.name + (regional && h.counties && h.counties.length
-        ? "\nRegional: " + h.counties.join(", ") : "");
+        ? "\nRegional: " + h.counties.join(", ") : "") +
+        (h.calculated ? "\nFecha calculada con las reglas vigentes; pendiente de verificar con fuentes oficiales." : "");
       var timed = h.from && opts.tz && FIXED_OFFSETS[opts.tz];
       var when;
       if (timed) {

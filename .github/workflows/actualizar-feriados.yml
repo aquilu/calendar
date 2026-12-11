@@ -1,0 +1,93 @@
+# Cada 1 de octubre genera los años de la ventana móvil (año actual + 3) con las reglas
+# de scripts/rules.cjs y abre un pull request para revisarlos. No publica solo: algunas
+# fechas dependen de decretos que salen cada año y conviene cotejarlas antes de unir.
+name: Actualizar feriados
+
+on:
+  schedule:
+    - cron: "0 12 1 10 *"
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Primer año (vacío = ventana móvil)"
+        required: false
+      hasta:
+        description: "Último año (vacío = primer año + 3)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: actualizar-feriados
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Descargar y generar
+        env:
+          DESDE: ${{ inputs.desde }}
+          HASTA: ${{ inputs.hasta }}
+        run: |
+          if [ -n "$HASTA" ] && [ -z "$DESDE" ]; then
+            DESDE=$(node -e 'console.log(Math.max(2027, new Date().getFullYear()))')
+          fi
+          node scripts/fetch-holidays.mjs $DESDE $HASTA | tee resumen.txt
+
+      - name: Pruebas
+        id: pruebas
+        continue-on-error: true
+        run: npm test 2>&1 | tail -n 40 | tee pruebas.txt; exit ${PIPESTATUS[0]}
+
+      - name: Abrir o actualizar el pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTADO: ${{ steps.pruebas.outcome }}
+        run: |
+          if git diff --quiet -- data ics; then
+            echo "Sin cambios en los feriados."
+            exit 0
+          fi
+          RAMA=actualizacion-feriados
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$RAMA"
+          git add data ics
+          git commit -m "Datos: $(head -n 1 resumen.txt)"
+          git push --force origin "$RAMA"
+          if [ "$RESULTADO" = "success" ]; then ESTADO="✅ Las pruebas pasan."; else ESTADO="⚠️ Hay pruebas que fallan: revisar antes de unir."; fi
+          {
+            echo "Actualización automática de feriados: $(head -n 1 resumen.txt)."
+            echo
+            echo "$ESTADO"
+            echo
+            echo "Antes de unir:"
+            echo "- [ ] Cotejar los años nuevos con las fuentes oficiales (decretos de traslado de Honduras, Panamá, Guatemala; calendario del MTSS de Costa Rica)."
+            echo "- [ ] Si un año quedó verificado, agregarlo a \`_verificado\` en \`data/overrides.json\` y volver a generar."
+            echo "- [ ] Anotar el cambio en \`CHANGELOG.md\` y subir la versión en \`package.json\`."
+            echo
+            echo "<details><summary>Salida de las pruebas</summary>"
+            echo
+            echo '```'
+            cat pruebas.txt
+            echo '```'
+            echo "</details>"
+          } > cuerpo.md
+          if gh pr view "$RAMA" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$RAMA" --body-file cuerpo.md
+          else
+            gh pr create --head "$RAMA" --base main --title "Actualizar feriados: $(head -n 1 resumen.txt)" --body-file cuerpo.md
+          fi
+
+      - name: Fallar si las pruebas fallaron
+        if: steps.pruebas.outcome != 'success'
+        run: exit 1

@@ -6,6 +6,16 @@ Cada cambio publicado sube la versión en `package.json` y agrega su sección ar
 
 ## [Sin publicar]
 
+## [1.4.0] - 2026-12-10
+### Agregado
+- 2030, como año **calculado**: aviso en la página, en el detalle de cada feriado y nota "Fecha calculada" en el `.ics`. Los años cotejados con fuentes oficiales se listan en `_verificado` (`data/overrides.json`).
+- Ventana móvil de años: `npm run fetch` sin argumentos genera del año actual (desde 2027) a tres años después.
+- Flujo de GitHub Actions "Actualizar feriados": cada 1 de octubre (o a mano) genera la ventana nueva, corre las pruebas y abre un pull request para revisión.
+- México: Transmisión del Poder Ejecutivo Federal (1 de octubre, cada seis años; 2030).
+### Cambiado
+- Las correcciones que se repetían año a año (México, Guatemala, Honduras, Panamá, Costa Rica) ahora son reglas en `scripts/rules.cjs`, válidas para cualquier año, y las pruebas las revisan en todos los años generados (probado de 2027 a 2036).
+- Panamá 2027: el 28 de noviembre cae domingo y se registra como los demás traslados: descanso el lunes 29, con el 28 como conmemoración.
+
 ## [1.3.3] - 2026-12-10
 ### Agregado
 - Licencia MIT (`LICENSE`, `package.json` y sección en el README).

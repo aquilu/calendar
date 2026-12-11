@@ -3,6 +3,7 @@
 // e ics/todos.ics con los países base juntos (solo feriados oficiales: son los
 // archivos que se publican para suscribirse).
 // Uso: node scripts/fetch-holidays.mjs [añoInicio] [añoFin]
+// Sin argumentos usa la ventana móvil: del año actual (no antes de 2027) a tres años después.
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -12,11 +13,13 @@ const require = createRequire(import.meta.url);
 const { NAMES, DEFAULT_LAYERS, TZ, flag } = require("../src/countries.js");
 const { categorize } = require("../src/categories.js");
 const { normalize, buildICS, buildCombinedICS } = require("../src/ics.js");
+const { applyRules } = require("./rules.cjs");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const API = "https://date.nager.at/api/v3";
-const from = Number(process.argv[2] || 2027);
-const to = Number(process.argv[3] || 2029);
+const FIRST_YEAR = 2027;
+const from = Number(process.argv[2] || Math.max(FIRST_YEAR, new Date().getFullYear()));
+const to = Number(process.argv[3] || from + 3);
 const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 async function getJSON(url, tries = 4) {
@@ -52,22 +55,26 @@ await Promise.all(Array.from({ length: 6 }, async () => {
   while (queue.length) {
     const { code, year } = queue.shift();
     const list = await getJSON(`${API}/PublicHolidays/${year}/${code}`);
-    (raw[code] ||= []).push(...list);
+    ((raw[code] ||= {})[year] = list);
   }
 }));
+// Años ya cotejados con fuentes oficiales; los demás salen marcados como calculados.
+const verified = (overrides._verificado || []).filter(y => years.includes(y));
 
 for (const code of codes) {
   const ov = overrides[code] || {};
   const removed = new Set(ov.remove || []);
   const rename = ov.rename || {};
   const retype = ov.retype || {};
-  const list = (raw[code] || []).filter(h => !removed.has(h.date))
-    .map(h => (rename[h.localName] ? { ...h, localName: rename[h.localName] } : h))
-    .map(h => (retype[h.localName] ? { ...h, types: retype[h.localName] } : h))
+  const list = years.flatMap(year => applyRules(code, year, (raw[code]?.[year] || [])
+      .map(h => (rename[h.localName] ? { ...h, localName: rename[h.localName] } : h))
+      .map(h => (retype[h.localName] ? { ...h, types: retype[h.localName] } : h))))
+    .filter(h => !removed.has(h.date))
     .concat((ov.add || []).filter(h => years.includes(Number(h.date.slice(0, 4)))));
   const holidays = normalize(list).map(h => {
     const out = { ...h, category: categorize(h, ov.category) };
     if (ov.from && ov.from[h.localName]) out.from = ov.from[h.localName];
+    if (!verified.includes(Number(h.date.slice(0, 4)))) out.calculated = true;
     return out;
   });
   if (holidays.length) countries[code] = { name: NAMES[code], holidays };
@@ -75,8 +82,8 @@ for (const code of codes) {
 
 // Si los datos no cambiaron, se conserva la fecha de generación (y los archivos no cambian).
 const prev = await readFile(path.join(ROOT, "data/holidays.json"), "utf8").then(JSON.parse, () => null);
-const same = prev && JSON.stringify({ years: prev.years, countries: prev.countries }) === JSON.stringify({ years, countries });
-const data = { source: "Nager.Date (date.nager.at)", generated: same ? prev.generated : new Date().toISOString(), years, countries };
+const same = prev && JSON.stringify({ years: prev.years, verified: prev.verified, countries: prev.countries }) === JSON.stringify({ years, verified, countries });
+const data = { source: "Nager.Date (date.nager.at)", generated: same ? prev.generated : new Date().toISOString(), years, verified, countries };
 
 // Escribe un .ics solo si cambió algo más que la marca DTSTAMP.
 async function writeICS(file, text) {
