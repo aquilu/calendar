@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://aquilu.github.io/calendar/"><img src="https://img.shields.io/badge/en%20vivo-GitHub%20Pages-1a73e8?style=for-the-badge" alt="En vivo en GitHub Pages"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.5.0-0b8043?style=for-the-badge" alt="Versión 1.5.0">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.6.0-0b8043?style=for-the-badge" alt="Versión 1.6.0">
   <img src="https://img.shields.io/badge/pa%C3%ADses-55-f4511e?style=for-the-badge" alt="55 países">
   <img src="https://img.shields.io/badge/dependencias-0-8e24aa?style=for-the-badge" alt="Cero dependencias">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-616161?style=for-the-badge" alt="Licencia MIT"></a>
@@ -59,13 +59,14 @@ open index.html          # funciona directo desde el archivo, sin servidor
 - **55 países de América** listos para agregar con un clic.
 - **Verificado en fuentes oficiales.** Gacetas, decretos, ministerios de trabajo. Cada corrección cita su fuente en `data/overrides.json`.
 - **Fechas patrias 🏛, religiosas ✝ y cívicas.** Filtra por tipo en todas las vistas.
+- **Fines de semana largos 🏖 y puentes 🌉.** Los días libres seguidos se resaltan con el color de cada país, y el día hábil que queda entre un feriado y el fin de semana se marca como puente, con cuántos días descansarías si lo tomas.
 - **Suscripción `.ics`** por país o de todos juntos. Se actualiza sola cuando se publican datos nuevos.
 - **Bien hecho con la hora.** Los feriados son de día completo y no se corren de fecha por tu zona horaria. Los de medio día (Guatemala) llevan su hora y su zona.
 - **Enlaces que recuerdan la vista.** `#/mes/2027-03/MX,CO,PA` abre marzo con esos tres países.
 - **Cero dependencias, cero compilación.** HTML, CSS y JavaScript. Se abre directo desde el archivo.
 - **Privado por diseño.** Sin cuentas, sin cookies, sin analítica. Tus capas se guardan solo en tu navegador.
 - **Años que se renuevan solos.** Las correcciones de cada país son reglas que valen para cualquier año, y cada 1 de octubre un flujo de GitHub Actions prepara el año nuevo para revisión.
-- **Probado.** 47 pruebas con `node --test` vigilan los datos, los `.ics` y el CHANGELOG.
+- **Probado.** 56 pruebas con `node --test` vigilan los datos, los `.ics` y el CHANGELOG.
 
 <a id="suscribirse"></a>
 
@@ -198,7 +199,7 @@ No hay CLI propia: todo son scripts de npm y Node.
 ```sh
 npm run fetch                               # ventana móvil: año actual (desde 2027) + 3
 node scripts/fetch-holidays.mjs 2027 2031   # un rango a elección
-npm test                                    # 47 pruebas: datos, reglas, .ics y CHANGELOG
+npm test                                    # 56 pruebas: datos, reglas, .ics, puentes y CHANGELOG
 python3 -m http.server 8765                 # servirlo en http://localhost:8765 (opcional)
 ```
 
@@ -360,7 +361,7 @@ Cada corrección y su fuente están en `data/overrides.json`.
 
 ## 🗺️ Hoja de ruta
 
-- [ ] Resaltar fines de semana largos y puentes
+- [x] Resaltar fines de semana largos y puentes
 - [ ] "Próximo feriado" por país
 - [ ] Modo oscuro
 - [ ] Buscador de feriados
