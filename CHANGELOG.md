@@ -6,6 +6,12 @@ Cada cambio publicado sube la versión en `package.json` y agrega su sección ar
 
 ## [Sin publicar]
 
+## [1.5.0] - 2026-12-10
+### Cambiado
+- 2030 pasa de calculado a **verificado** contra fuentes externas para los 9 países base (OPM, calendario-colombia.com, calendarr.com, timeanddate.com); sin cambios de fechas. Confirmado el doble festivo de Colombia el lunes 1 de julio de 2030. Diferencias justificadas en el README.
+### Agregado
+- Prueba con las listas exactas de 2030 y prueba de que solo los años sin verificar llevan la marca "calculado".
+
 ## [1.4.1] - 2026-12-10
 ### Cambiado
 - El pull request anual muestra solo el resultado de las pruebas y un resumen por país de los feriados oficiales calculados (`scripts/resumen-calculados.mjs`), para cotejarlos a ojo.

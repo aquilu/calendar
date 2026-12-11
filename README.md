@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://aquilu.github.io/calendar/"><img src="https://img.shields.io/badge/en%20vivo-GitHub%20Pages-1a73e8?style=for-the-badge" alt="En vivo en GitHub Pages"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.4.1-0b8043?style=for-the-badge" alt="Versión 1.4.1">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.5.0-0b8043?style=for-the-badge" alt="Versión 1.5.0">
   <img src="https://img.shields.io/badge/pa%C3%ADses-55-f4511e?style=for-the-badge" alt="55 países">
   <img src="https://img.shields.io/badge/dependencias-0-8e24aa?style=for-the-badge" alt="Cero dependencias">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-616161?style=for-the-badge" alt="Licencia MIT"></a>
@@ -65,7 +65,7 @@ open index.html          # funciona directo desde el archivo, sin servidor
 - **Cero dependencias, cero compilación.** HTML, CSS y JavaScript. Se abre directo desde el archivo.
 - **Privado por diseño.** Sin cuentas, sin cookies, sin analítica. Tus capas se guardan solo en tu navegador.
 - **Años que se renuevan solos.** Las correcciones de cada país son reglas que valen para cualquier año, y cada 1 de octubre un flujo de GitHub Actions prepara el año nuevo para revisión.
-- **Probado.** 45 pruebas con `node --test` vigilan los datos, los `.ics` y el CHANGELOG.
+- **Probado.** 47 pruebas con `node --test` vigilan los datos, los `.ics` y el CHANGELOG.
 
 <a id="suscribirse"></a>
 
@@ -198,7 +198,7 @@ No hay CLI propia: todo son scripts de npm y Node.
 ```sh
 npm run fetch                               # ventana móvil: año actual (desde 2027) + 3
 node scripts/fetch-holidays.mjs 2027 2031   # un rango a elección
-npm test                                    # 45 pruebas: datos, reglas, .ics y CHANGELOG
+npm test                                    # 47 pruebas: datos, reglas, .ics y CHANGELOG
 python3 -m http.server 8765                 # servirlo en http://localhost:8765 (opcional)
 ```
 
@@ -303,7 +303,7 @@ Cada país puede tener estas claves:
 | `category` | Forzar el tipo | `"Día de las Madres": "civica"` |
 | `from` | Feriado que empieza a cierta hora | `"Nochebuena (desde mediodía)": "12:00"` |
 | `_nota` | La fuente y el porqué | texto libre |
-| `_verificado` (global) | Años ya cotejados con fuentes oficiales | `[2027, 2028, 2029]` |
+| `_verificado` (global) | Años ya cotejados con fuentes oficiales | `[2027, 2028, 2029, 2030]` |
 
 `remove` y `add` van fecha por fecha: úsalos para correcciones puntuales de un año. Lo que se repite cada año (un traslado por ley, un feriado nuevo) va como regla en `scripts/rules.cjs`, así sirve para los años que vengan.
 
@@ -332,7 +332,9 @@ Cada país puede tener estas claves:
 | Panamá | Gaceta Oficial (vía BrowserOS) | Lunes de Carnaval y 4 de noviembre: solo oficinas públicas, por decreto anual (no oficiales); 9 de enero renombrado Día de la Soberanía Nacional |
 | EE. UU. | opm.gov | Coincide (11 federales, con días observados) |
 
-Desde 2030 los años se generan con las reglas de [Años nuevos](#anios) y se marcan como calculados hasta verificarlos. Para 2028 y 2029 también coinciden, año por año, los 7 países: Colombia con calendario-colombia.com; México con calendarr.com; EE. UU. con la tabla de opm.gov; Costa Rica, Guatemala, Nicaragua y Panamá con timeanddate.com. En Costa Rica se mantiene el 31 de agosto, que timeanddate.com no tiene ni en 2027 pese a la carta oficial del MTSS. En Panamá, timeanddate.com da el 4 de noviembre como feriado nacional, pero la Gaceta Oficial muestra que es un decreto anual solo para oficinas públicas (Decreto Ejecutivo 27 de 2026). Según LEGISPAN y la Gaceta, el artículo 46 del Código de Trabajo (Ley 70 de 2007, reformada por la Ley 118 de 2013) traslada siempre el 28 de noviembre (si cae martes o miércoles, al lunes anterior; si cae jueves o viernes, al lunes siguiente: 27 nov 2028 y 26 nov 2029), y deja el 9 de enero en su fecha. Los feriados que caen en domingo (por ejemplo, el 28 nov 2027) se pasan al lunes por decreto, como en 2016 y 2017.
+**2030** (verificado en dic. 2026): coinciden EE. UU. con opm.gov; Colombia con calendario-colombia.com, incluido el lunes 1 de julio con dos festivos (Sagrado Corazón y San Pedro y San Pablo se trasladan ambos por la Ley Emiliani); El Salvador, Nicaragua, Guatemala y Costa Rica con timeanddate.com. Las diferencias son las mismas de años anteriores y están justificadas: México agrega el 1 de octubre, Transmisión del Poder Ejecutivo Federal (LFT art. 74 fr. VII), que calendarr.com omite; Honduras aplica el Feriado Morazánico del 2 al 4 de octubre, como en 2024, cuando el 3 de octubre también fue jueves; Panamá aplica el art. 46 (28 de noviembre → lunes 2 de diciembre) y el paso del domingo al lunes, que timeanddate.com no aplica; Costa Rica mantiene el 31 de agosto.
+
+Los años siguientes se generan con las reglas de [Años nuevos](#anios) y se marcan como calculados hasta verificarlos. Para 2028 y 2029 también coinciden, año por año, los 7 países: Colombia con calendario-colombia.com; México con calendarr.com; EE. UU. con la tabla de opm.gov; Costa Rica, Guatemala, Nicaragua y Panamá con timeanddate.com. En Costa Rica se mantiene el 31 de agosto, que timeanddate.com no tiene ni en 2027 pese a la carta oficial del MTSS. En Panamá, timeanddate.com da el 4 de noviembre como feriado nacional, pero la Gaceta Oficial muestra que es un decreto anual solo para oficinas públicas (Decreto Ejecutivo 27 de 2026). Según LEGISPAN y la Gaceta, el artículo 46 del Código de Trabajo (Ley 70 de 2007, reformada por la Ley 118 de 2013) traslada siempre el 28 de noviembre (si cae martes o miércoles, al lunes anterior; si cae jueves o viernes, al lunes siguiente: 27 nov 2028 y 26 nov 2029), y deja el 9 de enero en su fecha. Los feriados que caen en domingo (por ejemplo, el 28 nov 2027) se pasan al lunes por decreto, como en 2016 y 2017.
 
 Cada corrección y su fuente están en `data/overrides.json`.
 

@@ -272,12 +272,20 @@ test("México, todos los años: los feriados de fecha fija no se trasladan (LFT 
   }
 });
 
-test("los años sin verificar salen marcados como calculados, en la web y en el .ics", () => {
-  assert.deepEqual(data.verified, [2027, 2028, 2029]);
-  assert.ok(data.countries.CO.holidays.filter(h => h.date.startsWith("2030")).every(h => h.calculated === true));
-  assert.ok(data.countries.CO.holidays.filter(h => h.date.startsWith("2029")).every(h => !h.calculated));
-  const ics = fs.readFileSync(path.join(root, "ics", "CO.ics"), "utf8").replace(/\r\n /g, "");
-  const ev2030 = ics.split("BEGIN:VEVENT").filter(e => /DTSTART;VALUE=DATE:2030/.test(e));
-  assert.ok(ev2030.length > 0 && ev2030.every(e => /Fecha calculada/.test(e)), "2030 sin aviso en el .ics");
-  assert.ok(!ics.split("BEGIN:VEVENT").filter(e => /DTSTART;VALUE=DATE:2029/.test(e)).some(e => /Fecha calculada/.test(e)));
+test("cada feriado está marcado como calculado si y solo si su año no está verificado", () => {
+  for (const c of Object.values(data.countries)) for (const h of c.holidays) {
+    const y = Number(h.date.slice(0, 4));
+    assert.equal(!!h.calculated, !data.verified.includes(y), h.date + " " + h.localName);
+  }
+});
+
+// Verificación 2030 (dic. 2026): OPM (EE. UU.), calendario-colombia.com, calendarr.com (México),
+// timeanddate.com (Centroamérica). Diferencias justificadas en el README.
+const expected2030 = {"MX":["01-01","02-04","03-18","05-01","09-16","10-01","11-18","12-25"],"CO":["01-01","01-07","03-25","04-18","04-19","05-01","06-03","06-24","07-01","07-01","07-15","07-20","08-07","08-19","10-14","11-04","11-11","12-08","12-25"],"CR":["01-01","04-11","04-18","04-19","05-01","07-25","08-02","08-15","08-31","09-15","12-01","12-25"],"GT":["01-01","04-18","04-19","04-20","05-01","07-01","09-15","10-20","11-01","12-24","12-25","12-31"],"HN":["01-01","04-14","04-18","04-19","04-20","05-01","09-15","10-02","10-03","10-04","12-25"],"SV":["01-01","04-18","04-19","04-20","05-01","05-10","06-17","08-06","09-15","11-02","12-25"],"US":["01-01","01-21","02-18","05-27","06-19","07-04","09-02","10-14","11-11","11-28","12-25"],"NI":["01-01","01-18","02-02","02-21","04-18","04-19","05-01","05-30","07-19","09-14","09-15","11-08","12-08","12-25"],"PA":["01-01","01-09","03-05","04-19","05-01","11-04","11-05","11-10","12-02","12-09","12-20","12-25"]};
+
+test("2030 verificado: listas exactas de feriados oficiales de los 9 países base", () => {
+  assert.ok(data.verified.includes(2030), "2030 no está en _verificado");
+  for (const [c, fechas] of Object.entries(expected2030)) {
+    assert.deepEqual(offY(c, 2030).map(h => h.date.slice(5)), fechas, c + " 2030");
+  }
 });
