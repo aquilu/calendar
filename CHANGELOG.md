@@ -6,6 +6,10 @@ Cada cambio publicado sube la versión en `package.json` y agrega su sección ar
 
 ## [Sin publicar]
 
+## [1.4.1] - 2026-12-10
+### Cambiado
+- El pull request anual muestra solo el resultado de las pruebas y un resumen por país de los feriados oficiales calculados (`scripts/resumen-calculados.mjs`), para cotejarlos a ojo.
+
 ## [1.4.0] - 2026-12-10
 ### Agregado
 - 2030, como año **calculado**: aviso en la página, en el detalle de cada feriado y nota "Fecha calculada" en el `.ics`. Los años cotejados con fuentes oficiales se listan en `_verificado` (`data/overrides.json`).

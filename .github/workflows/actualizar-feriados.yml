@@ -46,7 +46,12 @@ jobs:
       - name: Pruebas
         id: pruebas
         continue-on-error: true
-        run: npm test 2>&1 | tail -n 40 | tee pruebas.txt; exit ${PIPESTATUS[0]}
+        run: |
+          set +e
+          npm test > pruebas-completas.txt 2>&1
+          CODIGO=$?
+          grep -E '^not ok|^# (pass|fail)' pruebas-completas.txt | tee pruebas.txt
+          exit $CODIGO
 
       - name: Abrir o actualizar el pull request
         env:
@@ -60,6 +65,7 @@ jobs:
           RAMA=actualizacion-feriados
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/resumen-calculados.mjs > calculados.md
           git switch -C "$RAMA"
           git add data ics
           git commit -m "Datos: $(head -n 1 resumen.txt)"
@@ -75,12 +81,14 @@ jobs:
             echo "- [ ] Si un año quedó verificado, agregarlo a \`_verificado\` en \`data/overrides.json\` y volver a generar."
             echo "- [ ] Anotar el cambio en \`CHANGELOG.md\` y subir la versión en \`package.json\`."
             echo
-            echo "<details><summary>Salida de las pruebas</summary>"
-            echo
+            echo "Pruebas:"
             echo '```'
             cat pruebas.txt
             echo '```'
-            echo "</details>"
+            echo
+            echo "## Feriados oficiales calculados, para cotejar"
+            echo
+            cat calculados.md
           } > cuerpo.md
           if gh pr view "$RAMA" --json state --jq .state 2>/dev/null | grep -q OPEN; then
             gh pr edit "$RAMA" --body-file cuerpo.md

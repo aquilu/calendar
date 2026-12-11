@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://aquilu.github.io/calendar/"><img src="https://img.shields.io/badge/en%20vivo-GitHub%20Pages-1a73e8?style=for-the-badge" alt="En vivo en GitHub Pages"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.4.0-0b8043?style=for-the-badge" alt="Versión 1.4.0">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.4.1-0b8043?style=for-the-badge" alt="Versión 1.4.1">
   <img src="https://img.shields.io/badge/pa%C3%ADses-55-f4511e?style=for-the-badge" alt="55 países">
   <img src="https://img.shields.io/badge/dependencias-0-8e24aa?style=for-the-badge" alt="Cero dependencias">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-616161?style=for-the-badge" alt="Licencia MIT"></a>
@@ -152,7 +152,8 @@ calendar/
 ├── ics/                       # 55 calendarios por país + todos.ics
 ├── scripts/
 │   ├── fetch-holidays.mjs     # descarga, corrige, clasifica y genera
-│   └── rules.cjs              # reglas por país que valen para cualquier año
+│   ├── rules.cjs              # reglas por país que valen para cualquier año
+│   └── resumen-calculados.mjs # resumen de los años sin verificar (para el PR anual)
 ├── .github/workflows/         # actualización anual con pull request
 ├── test/                      # node --test: datos, .ics y CHANGELOG
 ├── docs/                      # logo y capturas del README
@@ -241,7 +242,7 @@ El calendario se renueva solo, con una persona revisando antes de publicar.
 
   Las pruebas revisan cada regla en **todos** los años generados. Se probaron del 2027 al 2036.
 - **Verificado o calculado.** Los años de `_verificado` en `data/overrides.json` ya se cotejaron con fuentes oficiales. Los demás se muestran con un aviso en la página y en el detalle de cada feriado, y en el `.ics` llevan la nota *"Fecha calculada"*.
-- **Cada 1 de octubre**, el flujo [Actualizar feriados](.github/workflows/actualizar-feriados.yml) genera la ventana nueva, corre las pruebas y **abre un pull request**. No publica solo: algunas fechas dependen de decretos que salen cada año. También se puede lanzar a mano desde *Actions → Actualizar feriados → Run workflow*.
+- **Cada 1 de octubre**, el flujo [Actualizar feriados](.github/workflows/actualizar-feriados.yml) genera la ventana nueva, corre las pruebas y **abre un pull request** con un resumen, por país, de los feriados calculados para cotejarlos. No publica solo: algunas fechas dependen de decretos que salen cada año. También se puede lanzar a mano desde *Actions → Actualizar feriados → Run workflow*.
 
 **Al revisar ese pull request:** coteja el año nuevo con las fuentes oficiales y, si coincide, agrégalo a `_verificado`. Luego anota el cambio en el CHANGELOG, sube la versión y une el PR. GitHub Pages publica en uno o dos minutos.
 
