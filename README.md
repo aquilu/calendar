@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://aquilu.github.io/calendar/"><img src="https://img.shields.io/badge/en%20vivo-GitHub%20Pages-1a73e8?style=for-the-badge" alt="En vivo en GitHub Pages"></a>
-  <img src="https://img.shields.io/badge/versi%C3%B3n-1.3.1-0b8043?style=for-the-badge" alt="Versión 1.3.1">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.3.2-0b8043?style=for-the-badge" alt="Versión 1.3.2">
   <img src="https://img.shields.io/badge/pa%C3%ADses-55-f4511e?style=for-the-badge" alt="55 países">
   <img src="https://img.shields.io/badge/dependencias-0-8e24aa?style=for-the-badge" alt="Cero dependencias">
 </p>
@@ -20,6 +20,7 @@
   <a href="#suscribirse">Suscribirse</a> ·
   <a href="#como-funciona">Cómo funciona</a> ·
   <a href="#verificacion">Fuentes</a> ·
+  <a href="#instalar">Instalar en tu empresa</a> ·
   <a href="CHANGELOG.md">Cambios</a>
 </p>
 
@@ -212,6 +213,50 @@ open index.html
 3. **Regenera y prueba:** `npm run fetch` y `npm test`.
 4. **Anota:** agrega el cambio en `CHANGELOG.md` y sube la versión en `package.json`. Una prueba verifica que coincidan.
 5. **Publica:** commit y push a `main`. GitHub Pages publica en uno o dos minutos.
+
+<a id="instalar"></a>
+
+## 🏢 Instalar en tu empresa
+
+¿Lo quieres en la intranet, con tus países y tus días? Es una carpeta de archivos estáticos: se copia a cualquier servidor web y funciona. No necesita base de datos, backend ni compilación.
+
+**1. Descarga**
+
+```sh
+git clone https://github.com/aquilu/calendar.git feriados
+# o descarga el ZIP desde GitHub: Code → Download ZIP
+```
+
+**2. Publica la carpeta en un servidor web**
+
+| Dónde | Cómo |
+|---|---|
+| Nginx / Apache | Copia la carpeta a la raíz web o a una subcarpeta, por ejemplo `/feriados/`. |
+| IIS (Windows) | Crea un sitio o una aplicación que apunte a la carpeta y agrega el tipo MIME `.ics` → `text/calendar`. |
+| Amazon S3, Azure Static Web Apps o Google Cloud Storage | Sube la carpeta como sitio estático. |
+| GitHub o GitLab de la empresa | Haz un fork y activa Pages, como en este repositorio. |
+| Sin servidor | Abre `index.html` directamente. Todo funciona menos los enlaces de suscripción. |
+
+Funciona en cualquier dirección y subcarpeta: los enlaces de suscripción se arman solos con la dirección donde quede publicado, por ejemplo `https://intranet.tuempresa.com/feriados/ics/CO.ics`.
+
+> [!IMPORTANT]
+> Para que Google Calendar, Apple u Outlook puedan **suscribirse**, la dirección tiene que ser alcanzable por esos servicios: Google lee las suscripciones desde sus servidores. En una intranet cerrada, la consulta y la descarga de `.ics` funcionan igual, pero la suscripción solo funcionará en Outlook o Apple dentro de la red.
+
+**3. Personaliza**
+
+| Qué | Dónde |
+|---|---|
+| Países que salen por defecto | `DEFAULT_LAYERS` en `src/countries.js` (y su zona horaria en `TZ`) |
+| Días propios de la empresa (cierres, día de la compañía) | `add` en `data/overrides.json`, con `"category": "civica"` en el mapa `category` si quieres que se filtren como cívicos |
+| Feriados que la empresa no da, o que traslada | `remove` y `add` en `data/overrides.json` |
+| Nombre y colores | `index.html` (título) y `PALETTE` en `src/app.js` |
+| Años | `node scripts/fetch-holidays.mjs 2027 2030` |
+
+Después de cada cambio: `npm run fetch`, `npm test` y vuelve a copiar la carpeta al servidor.
+
+**4. Actualiza una vez al año**
+
+Corre `npm run fetch` con el rango nuevo de años y revisa la sección de verificación: las fechas que se trasladan por decreto (como Honduras, Panamá o Guatemala) conviene cotejarlas con la fuente oficial de cada año.
 
 ## 🗂️ Configuración: `data/overrides.json`
 
