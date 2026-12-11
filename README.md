@@ -1,27 +1,247 @@
-# Feriados de América por capas
+<p align="center">
+  <img src="docs/logo.svg" alt="Feriados de América" width="120">
+</p>
 
-Calendario anual con una capa por país (feriados 2027–2029). Cada capa se puede mostrar u ocultar, cambiar de color y exportar a `.ics`.
+<h1 align="center">🗓️ Feriados de América</h1>
 
-## Usar
+<p align="center">
+  <strong>Todos los feriados del continente en un solo calendario. ¡A DESCANSAR!</strong>
+</p>
 
-Abre `index.html` en el navegador (funciona también sin servidor) o la versión publicada en GitHub Pages.
+<p align="center">
+  <a href="https://aquilu.github.io/calendar/"><img src="https://img.shields.io/badge/en%20vivo-GitHub%20Pages-1a73e8?style=for-the-badge" alt="En vivo en GitHub Pages"></a>
+  <img src="https://img.shields.io/badge/versi%C3%B3n-1.3.1-0b8043?style=for-the-badge" alt="Versión 1.3.1">
+  <img src="https://img.shields.io/badge/pa%C3%ADses-55-f4511e?style=for-the-badge" alt="55 países">
+  <img src="https://img.shields.io/badge/dependencias-0-8e24aa?style=for-the-badge" alt="Cero dependencias">
+</p>
 
-- **Vistas:** Mes (por defecto), Año y Agenda, como en Google Calendar. Botón **Hoy**, flechas y mini calendario a la izquierda. Atajos: `T` hoy, `M` mes, `Y` año, `A` agenda, `J`/`K` avanzar/retroceder.
-- **Capas:** la casilla muestra u oculta un país. El menú ⋮ de cada capa sirve para cambiar el color, mostrar solo esa capa, descargar el `.ics`, suscribirse o quitarla.
-- **Agregar país:** el selector trae todos los países de América que tiene la fuente (55).
-- **Feriados:** al hacer clic en uno se ve el detalle (país, nombre en inglés, si es oficial). Si en un día hay más de los que caben, aparece "N más". En la vista Año, un día compartido por varios países se pinta con sus colores en porciones.
-- **Tipo de feriado:** cada feriado es fecha patria (🏛), religiosa (✝) o cívica. Las casillas "Tipo de feriado" del panel filtran todas las vistas; el detalle del evento muestra el tipo. En los `.ics` va como `CATEGORIES`.
-- **Zona horaria:** los feriados son de día completo, así que cada calendario los muestra en su fecha sin importar dónde estés. La excepción son Nochebuena y Fin de Año en Guatemala, que empiezan a mediodía: en el `.ics` salen de 12:00 a 24:00 hora de Guatemala, y tu calendario las convierte a tu hora local.
-- **Incluir regionales y no oficiales:** muestra también los feriados de algunos estados (EE. UU.), los bancarios y escolares (por ejemplo, el Jueves y el Viernes Santo en México) y los conmemorativos. Se ven sin relleno, solo con el punto o el borde de color.
-- **Compartir una vista:** la dirección guarda vista, mes y capas (por ejemplo `#/mes/2027-03/MX,CO,PA`); el botón de enlace la copia.
-- **Suscribirse a todos:** el botón del panel izquierdo da un solo calendario (`ics/todos.ics`) con los 9 países base; cada evento lleva la bandera y el país en el título. También descarga un `.ics` con las capas visibles.
-- **Suscribirse por país (en la versión publicada):** el menú ⋮ da el enlace `…/ics/MX.ics` y un botón "Agregar a Google Calendar". La suscripción trae solo los feriados oficiales y se actualiza sola cuando se publican datos nuevos. En `ics/` están los de los 55 países.
+<p align="center">
+  <a href="https://aquilu.github.io/calendar/">Sitio</a> ·
+  <a href="#suscribirse">Suscribirse</a> ·
+  <a href="#como-funciona">Cómo funciona</a> ·
+  <a href="#verificacion">Fuentes</a> ·
+  <a href="CHANGELOG.md">Cambios</a>
+</p>
 
-## Publicar en GitHub Pages
+**Feriados de América** es _tu propio calendario de feriados para todo el continente_. Pones una capa por país, le das un color y listo: ves de un vistazo qué días descansa México, Colombia, Costa Rica, Guatemala, Honduras, El Salvador, Estados Unidos, Nicaragua y Panamá, y cuándo coinciden. Puedes agregar cualquiera de los 55 países de América.
 
-El sitio es estático (sin compilación): basta con activar Pages en la rama `main`, carpeta raíz. El archivo `.nojekyll` evita que GitHub procese los archivos. Para actualizar los datos: `npm run fetch`, `npm test`, commit y push.
+No es otra lista copiada de internet. Cada feriado de los países base se cotejó con fuentes oficiales: la Gaceta Oficial de Panamá, el MTSS de Costa Rica, la OPM de EE. UU., los decretos de Guatemala y Honduras… y cuando la fuente pública estaba mal, se corrigió y se dejó escrito por qué.
 
-## Verificación 2027–2029
+Además, te suscribes una vez y tu Google Calendar, Apple Calendar u Outlook se mantiene al día solo.
+
+<p align="center">
+  <img src="docs/captura-mes.png" alt="Vista Mes: septiembre de 2027 con los feriados de 9 países" width="900">
+</p>
+
+---
+
+## ⚡ TL;DR
+
+```sh
+# Verlo ya: nada que instalar
+open https://aquilu.github.io/calendar/
+
+# Suscribirte a los 9 países en un solo calendario
+https://aquilu.github.io/calendar/ics/todos.ics
+
+# Correrlo en tu máquina
+git clone https://github.com/aquilu/calendar.git && cd calendar
+open index.html          # funciona directo desde el archivo, sin servidor
+```
+
+## ✨ Highlights
+
+- **Capas por país, como Google Calendar.** Prende, apaga y cambia el color de cada país. Los días compartidos se pintan con los colores de todos.
+- **Tres vistas: Mes, Año y Agenda.** Con botón **Hoy**, mini calendario y atajos de teclado.
+- **55 países de América** listos para agregar con un clic.
+- **Verificado en fuentes oficiales.** Gacetas, decretos, ministerios de trabajo. Cada corrección cita su fuente en `data/overrides.json`.
+- **Fechas patrias 🏛, religiosas ✝ y cívicas.** Filtra por tipo en todas las vistas.
+- **Suscripción `.ics`** por país o de todos juntos. Se actualiza sola cuando se publican datos nuevos.
+- **Bien hecho con la hora.** Los feriados son de día completo y no se corren de fecha por tu zona horaria. Los de medio día (Guatemala) llevan su hora y su zona.
+- **Enlaces que recuerdan la vista.** `#/mes/2027-03/MX,CO,PA` abre marzo con esos tres países.
+- **Cero dependencias, cero compilación.** HTML, CSS y JavaScript. Se abre directo desde el archivo.
+- **Privado por diseño.** Sin cuentas, sin cookies, sin analítica. Tus capas se guardan solo en tu navegador.
+- **Probado.** 39 pruebas con `node --test` vigilan los datos, los `.ics` y el CHANGELOG.
+
+<a id="suscribirse"></a>
+
+## 📅 Suscribirse
+
+La suscripción trae **solo feriados oficiales** y tu calendario la vuelve a leer periódicamente.
+
+| Calendario | Cómo |
+|---|---|
+| **Google Calendar** | En la página, menú ⋮ de una capa → *Agregar a Google Calendar*. O en Google Calendar: *Otros calendarios → + → Desde URL*. |
+| **Apple Calendar (Mac)** | *Archivo → Nueva suscripción a calendario…* y pega la URL. No uses doble clic sobre el archivo: eso **importa** los eventos en un calendario tuyo en vez de suscribirte. |
+| **iPhone / iPad** | *Ajustes → Calendario → Cuentas → Añadir cuenta → Otra → Añadir calendario suscrito*. |
+| **Outlook** | *Agregar calendario → Suscribirse desde la web*. |
+
+Las URL:
+
+| Calendario | URL |
+|---|---|
+| 🌎 Los 9 países base juntos | `https://aquilu.github.io/calendar/ics/todos.ics` |
+| 🇲🇽 México | `https://aquilu.github.io/calendar/ics/MX.ics` |
+| 🇨🇴 Colombia | `https://aquilu.github.io/calendar/ics/CO.ics` |
+| 🇨🇷 Costa Rica | `https://aquilu.github.io/calendar/ics/CR.ics` |
+| 🇬🇹 Guatemala | `https://aquilu.github.io/calendar/ics/GT.ics` |
+| 🇭🇳 Honduras | `https://aquilu.github.io/calendar/ics/HN.ics` |
+| 🇸🇻 El Salvador | `https://aquilu.github.io/calendar/ics/SV.ics` |
+| 🇺🇸 Estados Unidos | `https://aquilu.github.io/calendar/ics/US.ics` |
+| 🇳🇮 Nicaragua | `https://aquilu.github.io/calendar/ics/NI.ics` |
+| 🇵🇦 Panamá | `https://aquilu.github.io/calendar/ics/PA.ics` |
+| Cualquier otro país | `https://aquilu.github.io/calendar/ics/<CÓDIGO>.ics` (código ISO de 2 letras, por ejemplo `AR`, `BR`, `CL`) |
+
+> [!TIP]
+> El calendario de todos los países se ve de un solo color. Si quieres **un color por país**, suscríbete a cada país por separado.
+
+<a id="como-funciona"></a>
+
+## ⚙️ Cómo funciona (corto)
+
+```
+          Nager.Date API                     data/overrides.json
+   (feriados de 55 países, 2027–2029)   (correcciones con fuente oficial)
+                 │                                   │
+                 └──────────────┬────────────────────┘
+                                ▼
+                 ┌───────────────────────────────┐
+                 │  scripts/fetch-holidays.mjs   │
+                 │  • une duplicados             │
+                 │  • aplica correcciones        │
+                 │  • clasifica: patria /        │
+                 │    religiosa / cívica         │
+                 └───────────────┬───────────────┘
+                                 │  (solo escribe lo que cambió)
+                ┌────────────────┴─────────────────┐
+                ▼                                  ▼
+       data/holidays.js                    ics/<PAÍS>.ics
+       (la app lo carga)                   ics/todos.ics
+                │                                  │
+                └───────────────┬──────────────────┘
+                                ▼
+                       GitHub Pages (estático)
+                                │
+                ┌───────────────┴──────────────────┐
+                ▼                                  ▼
+     🖥️  Navegador: index.html          📅 Google / Apple / Outlook
+     (capas, vistas, filtros)            (suscripción .ics)
+```
+
+## 🧱 Arquitectura
+
+```
+calendar/
+├── index.html                 # estructura de la página
+├── styles.css                 # estilo tipo Google Calendar (escritorio y celular)
+├── src/
+│   ├── app.js                 # la app: estado, capas, vistas Mes/Año/Agenda, popovers
+│   ├── countries.js           # nombres en español, banderas, capas base, zonas horarias
+│   ├── categories.js          # reglas: fecha patria / religiosa / cívica
+│   └── ics.js                 # generador iCalendar (RFC 5545): plegado, escape, TZID
+├── data/
+│   ├── overrides.json         # correcciones manuales con nota y fuente
+│   ├── holidays.json          # datos generados (legible)
+│   └── holidays.js            # los mismos datos como window.HOLIDAY_DATA
+├── ics/                       # 55 calendarios por país + todos.ics
+├── scripts/fetch-holidays.mjs # descarga, corrige, clasifica y genera
+├── test/                      # node --test: datos, .ics y CHANGELOG
+├── docs/                      # logo y capturas del README
+└── CHANGELOG.md
+```
+
+- **Sin módulos ni compilación.** Los archivos de `src/` son scripts clásicos que también se cargan desde Node con `require`. Por eso la página abre directo con `file://` y el mismo código genera los `.ics` publicados y los que descargas desde la página.
+- **Los datos van dentro de la página.** `data/holidays.js` pesa unos 300 KB y no se pide a ninguna API mientras navegas.
+- **Estado local.** Capas, colores, filtros y vista se guardan en `localStorage`. La dirección (`#/vista/año-mes/países`) permite compartir lo que ves.
+
+## 🖥️ Uso
+
+| Acción | Cómo |
+|---|---|
+| Cambiar de vista | Botones **Mes · Año · Agenda** (en el celular, la lista de arriba a la derecha) |
+| Moverte | Flechas, **Hoy** o el mini calendario |
+| Mostrar u ocultar un país | Casilla de su capa |
+| Color, ver solo esa capa, descargar, suscribirse, quitar | Menú ⋮ de la capa |
+| Agregar un país | **+ Agregar país** (55 disponibles) |
+| Filtrar por tipo | **Tipo de feriado**: Patrias 🏛 · Religiosas ✝ · Cívicas |
+| Ver regionales, bancarios y conmemorativos | **Incluir regionales y no oficiales** (se ven sin relleno) |
+| Compartir lo que ves | Botón 🔗 (copia la dirección con la vista y los países) |
+
+**Atajos de teclado**
+
+| Tecla | Acción |
+|---|---|
+| `T` | Hoy |
+| `M` / `Y` / `A` | Mes / Año / Agenda |
+| `J` o `N` | Siguiente |
+| `K` o `P` | Anterior |
+| `Esc` | Cerrar el detalle o el menú |
+
+<p align="center">
+  <img src="docs/captura-ano.png" alt="Vista Año 2027" width="900">
+</p>
+
+## 🔧 Comandos
+
+No hay CLI propia: todo son scripts de npm y Node.
+
+```sh
+npm run fetch                               # descarga y regenera 2027–2029
+node scripts/fetch-holidays.mjs 2027 2031   # otro rango de años
+npm test                                    # 39 pruebas: datos, .ics y CHANGELOG
+python3 -m http.server 8765                 # servirlo en http://localhost:8765 (opcional)
+```
+
+`npm run fetch` solo reescribe los archivos cuyos feriados cambiaron. Si nada cambió, `git status` queda limpio.
+
+## 🛠️ Desarrollo / desde el código
+
+**Requisitos:** Node 22 o más reciente (solo para regenerar datos y correr pruebas) y un navegador moderno. Nada más.
+
+```sh
+git clone https://github.com/aquilu/calendar.git
+cd calendar
+npm test          # no hace falta npm install: no hay dependencias
+open index.html
+```
+
+**Cómo hacer un cambio**
+
+1. **Corrección de datos:** va en `data/overrides.json`, con una `_nota` que cite la fuente oficial.
+2. **Primero la prueba:** escríbela en `test/` y mírala fallar por la razón esperada.
+3. **Regenera y prueba:** `npm run fetch` y `npm test`.
+4. **Anota:** agrega el cambio en `CHANGELOG.md` y sube la versión en `package.json`. Una prueba verifica que coincidan.
+5. **Publica:** commit y push a `main`. GitHub Pages publica en uno o dos minutos.
+
+## 🗂️ Configuración: `data/overrides.json`
+
+Cada país puede tener estas claves:
+
+| Clave | Para qué | Ejemplo |
+|---|---|---|
+| `rename` | Traducir o corregir el nombre | `"Christmas Day": "Navidad"` |
+| `remove` | Quitar todo lo de una fecha | `["2027-04-30"]` |
+| `add` | Agregar un feriado | ver abajo |
+| `retype` | Cambiar si es oficial, opcional o conmemorativo | `"Lunes de Carnaval": ["Optional"]` |
+| `category` | Forzar el tipo | `"Día de las Madres": "civica"` |
+| `from` | Feriado que empieza a cierta hora | `"Nochebuena (desde mediodía)": "12:00"` |
+| `_nota` | La fuente y el porqué | texto libre |
+
+```json
+"HN": {
+  "_nota": "Decreto Legislativo 78-2015: el 3, 12 y 21 de octubre se descansan el primer miércoles, jueves y viernes de octubre.",
+  "remove": ["2027-10-03", "2027-10-12", "2027-10-21"],
+  "add": [
+    { "date": "2027-10-06", "localName": "Feriado Morazánico: Día de Francisco Morazán / Día del Soldado (3 oct)",
+      "name": "Morazán Holiday: Francisco Morazán's Day/Soldier's Day",
+      "global": true, "counties": null, "types": ["Public"] }
+  ]
+}
+```
+
+<a id="verificacion"></a>
+
+## 🔍 Verificación 2027–2029
 
 | País | Fuente | Resultado |
 |---|---|---|
@@ -37,32 +257,58 @@ El sitio es estático (sin compilación): basta con activar Pages en la rama `ma
 
 Para 2028 y 2029 también coinciden, año por año, los 7 países: Colombia con calendario-colombia.com; México con calendarr.com; EE. UU. con la tabla de opm.gov; Costa Rica, Guatemala, Nicaragua y Panamá con timeanddate.com. En Costa Rica se mantiene el 31 de agosto, que timeanddate.com no tiene ni en 2027 pese a la carta oficial del MTSS. En Panamá, timeanddate.com da el 4 de noviembre como feriado nacional, pero la Gaceta Oficial muestra que es un decreto anual solo para oficinas públicas (Decreto Ejecutivo 27 de 2026). Según LEGISPAN y la Gaceta, el artículo 46 del Código de Trabajo (Ley 70 de 2007, reformada por la Ley 118 de 2013) traslada siempre el 28 de noviembre (si cae martes o miércoles, al lunes anterior; si cae jueves o viernes, al lunes siguiente: 27 nov 2028 y 26 nov 2029), y deja el 9 de enero en su fecha. Los feriados que caen en domingo (por ejemplo, el 28 nov 2027) se pasan al lunes por decreto, como en 2016 y 2017.
 
-Los detalles de cada corrección y su fuente están en `data/overrides.json`.
+Cada corrección y su fuente están en `data/overrides.json`.
 
-## Actualizar los datos
+## 🔐 Modelo de seguridad
 
-```sh
-npm run fetch            # 2027–2029
-node scripts/fetch-holidays.mjs 2027 2031   # otro rango
-npm test
-```
+- **Sitio 100 % estático.** No hay servidor propio, base de datos ni API: GitHub Pages solo entrega archivos.
+- **Nada sale de tu navegador.** Sin cuentas, sin cookies, sin analítica, sin rastreadores. Las capas, los colores y los filtros se guardan en el `localStorage` de tu navegador y no se envían a ningún lado.
+- **Solo datos públicos en el repositorio.** Feriados y fuentes oficiales. Los commits se firman con el correo anónimo de GitHub.
+- **El único servicio externo es el que tú eliges.** El botón *Agregar a Google Calendar* te lleva a Google con la URL pública del `.ics` y nada más.
+- **Texto como texto.** Los nombres de feriados se insertan con `textContent`, nunca como HTML. El `innerHTML` solo se usa para los íconos SVG fijos del propio código.
+- **`.ics` de solo lectura.** Las suscripciones no pueden escribir en tu calendario. Solo agregan eventos transparentes que no te marcan como ocupado.
+- **Cero dependencias.** No hay `node_modules` ni paquetes de terceros que puedan comprometerse. La descarga de datos usa solo el `fetch` de Node, contra una API pública, y la corre quien mantiene el proyecto, no tu navegador.
 
-La fuente es [Nager.Date](https://date.nager.at), una API gratuita. Las correcciones manuales van en `data/overrides.json`: renombrar (`rename`), agregar (`add`) o quitar (`remove`) feriados por país. Ahí están traducidos los nombres que la API trae en inglés para Guatemala, Honduras, Cuba y Paraguay.
+## 🧪 Tecnologías
 
-## Cómo hacer un cambio
+| Pieza | Qué se usa |
+|---|---|
+| Página | HTML, CSS y JavaScript sin framework (scripts clásicos, compatibles con `file://`) |
+| Datos | [Nager.Date](https://date.nager.at) + correcciones propias |
+| Calendarios | iCalendar [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545) (`VALUE=DATE`, `TZID`, `VTIMEZONE`, `CATEGORIES`) |
+| Generación y pruebas | Node 22, `node:test` |
+| Publicación | GitHub Pages desde `main` (con `.nojekyll`) |
 
-1. Corrección de datos: va en `data/overrides.json` (`remove`, `rename`, `retype`, `add`, `category`, `from`) con una `_nota` que cite la fuente oficial.
-2. Escribe primero la prueba en `test/` y mírala fallar por la razón esperada.
-3. `npm run fetch` (solo reescribe lo que cambió) y `npm test`.
-4. Anota el cambio en `CHANGELOG.md` y sube la versión en `package.json` (una prueba verifica que coincidan).
-5. Commit y push a `main`: GitHub Pages publica en uno o dos minutos.
+## 🗺️ Hoja de ruta
 
-## Ideas futuras
+- [ ] Resaltar fines de semana largos y puentes
+- [ ] "Próximo feriado" por país
+- [ ] Modo oscuro
+- [ ] Buscador de feriados
+- [ ] Vista para imprimir o PDF
+- [ ] Suscripción por tipo (por ejemplo, solo fechas patrias)
+- [ ] Feriados regionales de México y Brasil
+- [ ] Actualización anual automática con GitHub Actions
+- [ ] Clasificar los feriados que aún quedan "sin clasificar" fuera de la lista base
 
-- Resaltar fines de semana largos y puentes.
-- "Próximo feriado" por país.
-- Modo oscuro, buscador y vista para imprimir o PDF.
-- Suscripción por tipo (por ejemplo, solo fechas patrias).
-- Feriados regionales de México y Brasil.
-- Actualización anual automática con GitHub Actions.
-- Clasificar los feriados que aún quedan "sin clasificar" en países fuera de la lista base.
+¿Falta un feriado o hay uno mal? Abre un issue con la fuente oficial y lo corregimos.
+
+## 📚 Docs
+
+- [`CHANGELOG.md`](CHANGELOG.md): qué cambió en cada versión.
+- [`data/overrides.json`](data/overrides.json): cada corrección con su nota y su fuente.
+- [Nager.Date API](https://date.nager.at/Api): la fuente base de datos.
+- [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545): el formato iCalendar.
+- [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [SemVer](https://semver.org/lang/es/): las convenciones de versiones.
+
+## 🙏 Agradecimientos especiales
+
+A [Nager.Date](https://date.nager.at) por mantener abierta y gratuita la base de feriados de todo el mundo. Sin ellos este proyecto empezaría desde cero.
+
+A las instituciones que publican sus normas para que cualquiera las consulte: la **Gaceta Oficial** y **LEGISPAN** de la Asamblea Nacional de Panamá, el **Ministerio de Trabajo y Seguridad Social** de Costa Rica, la **Office of Personnel Management** de EE. UU. y los congresos y ministerios de Guatemala, Honduras, El Salvador, México, Colombia y Nicaragua.
+
+A los sitios que ayudaron a cotejar año por año: calendario-colombia.com, calendarr.com, timeanddate.com, jibble.io, livinginguatemala.com, El Heraldo, La Prensa, elsalvador.com y El Mundo.
+
+Y a ti, que encontraste ese feriado que faltaba. 🎉
+
+<p align="center"><strong>Feriados de América</strong> · hecho para planear mejor el trabajo entre países 🌎</p>

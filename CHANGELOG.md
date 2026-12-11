@@ -6,6 +6,10 @@ Cada cambio publicado sube la versión en `package.json` y agrega su sección ar
 
 ## [Sin publicar]
 
+## [1.3.1] - 2026-12-10
+### Cambiado
+- README rediseñado: logo, capturas reales, guía de suscripción por calendario, diagrama de cómo funciona, arquitectura, comandos, configuración de `overrides.json`, modelo de seguridad, hoja de ruta y agradecimientos.
+
 ## [1.3.0] - 2026-12-10
 ### Agregado
 - Tipo de cada feriado: **fecha patria**, **religiosa** o **cívica** (`src/categories.js`, con ajustes por país en `data/overrides.json` → `category`). Los de otros países que no encajan quedan como "sin clasificar".
