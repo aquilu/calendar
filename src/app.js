@@ -54,8 +54,18 @@
   }
 
   // ---------- estado ----------
+  function freeColor(layers) {
+    var used = layers.map(function (l) { return l.color.toLowerCase(); });
+    for (var i = 0; i < PALETTE.length; i++) if (used.indexOf(PALETTE[i]) === -1) return PALETTE[i];
+    return PALETTE[layers.length % PALETTE.length];
+  }
   function defaultLayers(codes) {
-    return codes.filter(has).map(function (c, i) { return { code: c, color: PALETTE[i % PALETTE.length], visible: true }; });
+    // Colores fijos para los 7 originales (no cambian a quien ya los conoce); los demás toman los libres.
+    var fixed = { MX: "#0b8043", CO: "#d50000", CR: "#3f51b5", GT: "#f4511e", US: "#8e24aa", NI: "#039be5", PA: "#e4c441" };
+    var out = [];
+    codes.filter(has).forEach(function (c) { out.push({ code: c, color: fixed[c] || "", visible: true }); });
+    out.forEach(function (l) { if (!l.color) l.color = freeColor(out.filter(function (x) { return x.color; })); });
+    return out;
   }
   function currentPeriod() {
     var y = now.getFullYear();
@@ -93,6 +103,13 @@
       var s = JSON.parse(localStorage.getItem(STORE));
       if (s && Array.isArray(s.layers)) {
         st.layers = s.layers.filter(function (l) { return l && has(l.code) && /^#[0-9a-f]{6}$/i.test(l.color); });
+        // Países que se volvieron base después de la última visita: se agregan una vez.
+        var seenBase = Array.isArray(s.base) ? s.base : ["MX", "CO", "CR", "GT", "US", "NI", "PA"];
+        C.DEFAULT_LAYERS.forEach(function (code) {
+          if (seenBase.indexOf(code) === -1 && has(code) && !st.layers.some(function (l) { return l.code === code; })) {
+            st.layers.push({ code: code, color: freeColor(st.layers), visible: true });
+          }
+        });
         st.showAll = !!s.showAll;
         if (VIEWS[s.view]) st.view = s.view;
       }
@@ -106,15 +123,11 @@
       state.layers.filter(function (l) { return l.visible; }).map(function (l) { return l.code; }).join(",");
   }
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ view: state.view, showAll: state.showAll, layers: state.layers })); } catch (e) {}
+    try { localStorage.setItem(STORE, JSON.stringify({ view: state.view, showAll: state.showAll, layers: state.layers, base: C.DEFAULT_LAYERS })); } catch (e) {}
     var h = hashFor();
     if (location.hash !== h) history.replaceState(null, "", h);
   }
-  function nextColor() {
-    var used = state.layers.map(function (l) { return l.color; });
-    for (var i = 0; i < PALETTE.length; i++) if (used.indexOf(PALETTE[i]) === -1) return PALETTE[i];
-    return PALETTE[state.layers.length % PALETTE.length];
-  }
+  function nextColor() { return freeColor(state.layers); }
 
   // ---------- datos ----------
   function holidaysOf(code, year) {

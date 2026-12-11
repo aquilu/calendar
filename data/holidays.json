@@ -1,6 +1,6 @@
 {
  "source": "Nager.Date (date.nager.at)",
- "generated": "2026-12-10T23:49:31.225Z",
+ "generated": "2026-12-11T00:19:06.918Z",
  "years": [
   2027,
   2028,
@@ -11946,7 +11946,7 @@
     },
     {
      "date": "2027-03-25",
-     "localName": "Holy Thursday",
+     "localName": "Jueves Santo",
      "name": "Maundy Thursday",
      "global": true,
      "counties": null,
@@ -12006,8 +12006,38 @@
     },
     {
      "date": "2027-10-03",
-     "localName": "Día de Francisco Morazán / Día del Soldado",
+     "localName": "Día de Francisco Morazán / Día del Soldado (se descansa en el Feriado Morazánico)",
      "name": "Francisco Morazán's Day/Soldier's Day",
+     "global": true,
+     "counties": null,
+     "types": [
+      "Observance"
+     ]
+    },
+    {
+     "date": "2027-10-06",
+     "localName": "Feriado Morazánico: Día de Francisco Morazán / Día del Soldado (3 oct)",
+     "name": "Morazán Holiday: Francisco Morazán's Day/Soldier's Day",
+     "global": true,
+     "counties": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-10-07",
+     "localName": "Feriado Morazánico: Día de la Raza (12 oct)",
+     "name": "Morazán Holiday: Columbus Day",
+     "global": true,
+     "counties": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-10-08",
+     "localName": "Feriado Morazánico: Día de las Fuerzas Armadas (21 oct)",
+     "name": "Morazán Holiday: Army Day",
      "global": true,
      "counties": null,
      "types": [
@@ -12016,22 +12046,22 @@
     },
     {
      "date": "2027-10-12",
-     "localName": "Día de la Raza",
+     "localName": "Día de la Raza (se descansa en el Feriado Morazánico)",
      "name": "Columbus Day",
      "global": true,
      "counties": null,
      "types": [
-      "Public"
+      "Observance"
      ]
     },
     {
      "date": "2027-10-21",
-     "localName": "Día de las Fuerzas Armadas",
+     "localName": "Día de las Fuerzas Armadas (se descansa en el Feriado Morazánico)",
      "name": "Army Day",
      "global": true,
      "counties": null,
      "types": [
-      "Public"
+      "Observance"
      ]
     },
     {
@@ -12056,7 +12086,7 @@
     },
     {
      "date": "2028-04-13",
-     "localName": "Holy Thursday",
+     "localName": "Jueves Santo",
      "name": "Maundy Thursday",
      "global": true,
      "counties": null,
@@ -12116,8 +12146,38 @@
     },
     {
      "date": "2028-10-03",
-     "localName": "Día de Francisco Morazán / Día del Soldado",
+     "localName": "Día de Francisco Morazán / Día del Soldado (se descansa en el Feriado Morazánico)",
      "name": "Francisco Morazán's Day/Soldier's Day",
+     "global": true,
+     "counties": null,
+     "types": [
+      "Observance"
+     ]
+    },
+    {
+     "date": "2028-10-04",
+     "localName": "Feriado Morazánico: Día de Francisco Morazán / Día del Soldado (3 oct)",
+     "name": "Morazán Holiday: Francisco Morazán's Day/Soldier's Day",
+     "global": true,
+     "counties": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-10-05",
+     "localName": "Feriado Morazánico: Día de la Raza (12 oct)",
+     "name": "Morazán Holiday: Columbus Day",
+     "global": true,
+     "counties": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-10-06",
+     "localName": "Feriado Morazánico: Día de las Fuerzas Armadas (21 oct)",
+     "name": "Morazán Holiday: Army Day",
      "global": true,
      "counties": null,
      "types": [
@@ -12126,22 +12186,22 @@
     },
     {
      "date": "2028-10-12",
-     "localName": "Día de la Raza",
+     "localName": "Día de la Raza (se descansa en el Feriado Morazánico)",
      "name": "Columbus Day",
      "global": true,
      "counties": null,
      "types": [
-      "Public"
+      "Observance"
      ]
     },
     {
      "date": "2028-10-21",
-     "localName": "Día de las Fuerzas Armadas",
+     "localName": "Día de las Fuerzas Armadas (se descansa en el Feriado Morazánico)",
      "name": "Army Day",
      "global": true,
      "counties": null,
      "types": [
-      "Public"
+      "Observance"
      ]
     },
     {
@@ -12166,7 +12226,7 @@
     },
     {
      "date": "2029-03-29",
-     "localName": "Holy Thursday",
+     "localName": "Jueves Santo",
      "name": "Maundy Thursday",
      "global": true,
      "counties": null,
@@ -12226,8 +12286,28 @@
     },
     {
      "date": "2029-10-03",
-     "localName": "Día de Francisco Morazán / Día del Soldado",
-     "name": "Francisco Morazán's Day/Soldier's Day",
+     "localName": "Feriado Morazánico: Día de Francisco Morazán / Día del Soldado (3 oct)",
+     "name": "Morazán Holiday: Francisco Morazán's Day/Soldier's Day",
+     "global": true,
+     "counties": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2029-10-04",
+     "localName": "Feriado Morazánico: Día de la Raza (12 oct)",
+     "name": "Morazán Holiday: Columbus Day",
+     "global": true,
+     "counties": null,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2029-10-05",
+     "localName": "Feriado Morazánico: Día de las Fuerzas Armadas (21 oct)",
+     "name": "Morazán Holiday: Army Day",
      "global": true,
      "counties": null,
      "types": [
@@ -12236,22 +12316,22 @@
     },
     {
      "date": "2029-10-12",
-     "localName": "Día de la Raza",
+     "localName": "Día de la Raza (se descansa en el Feriado Morazánico)",
      "name": "Columbus Day",
      "global": true,
      "counties": null,
      "types": [
-      "Public"
+      "Observance"
      ]
     },
     {
      "date": "2029-10-21",
-     "localName": "Día de las Fuerzas Armadas",
+     "localName": "Día de las Fuerzas Armadas (se descansa en el Feriado Morazánico)",
      "name": "Army Day",
      "global": true,
      "counties": null,
      "types": [
-      "Public"
+      "Observance"
      ]
     },
     {

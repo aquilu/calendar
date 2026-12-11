@@ -15,7 +15,7 @@
     US: "Estados Unidos", UY: "Uruguay", VC: "San Vicente y las Granadinas", VE: "Venezuela",
     VG: "Islas Vírgenes Británicas", VI: "Islas Vírgenes de EE. UU."
   };
-  var DEFAULT_LAYERS = ["MX", "CO", "CR", "GT", "US", "NI", "PA"];
+  var DEFAULT_LAYERS = ["MX", "CO", "CR", "GT", "HN", "SV", "US", "NI", "PA"];
 
   function flag(code) {
     return String.fromCodePoint.apply(null, code.toUpperCase().split("").map(function (c) {

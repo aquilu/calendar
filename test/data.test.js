@@ -9,7 +9,7 @@ const root = path.join(__dirname, "..");
 const data = JSON.parse(fs.readFileSync(path.join(root, "data/holidays.json"), "utf8"));
 const official = h => h.global && h.types.includes("Public");
 
-test("los 7 países base tienen feriados oficiales en 2027, 2028 y 2029", () => {
+test("los países base tienen feriados oficiales en 2027, 2028 y 2029", () => {
   assert.deepEqual(data.years, [2027, 2028, 2029]);
   for (const code of DEFAULT_LAYERS) {
     for (const y of data.years) {
@@ -127,7 +127,7 @@ test("el .ics publicado de cada país base trae solo los feriados oficiales", ()
   assert.ok(!fs.readFileSync(path.join(root, "ics", "PA.ics"), "utf8").includes("Lunes de Carnaval"));
 });
 
-test("ics/todos.ics une los 7 países base, cada feriado oficial con su país en el título", () => {
+test("ics/todos.ics une los países base, cada feriado oficial con su país en el título", () => {
   const ics = fs.readFileSync(path.join(root, "ics", "todos.ics"), "utf8");
   const total = DEFAULT_LAYERS.reduce((n, c) => n + off(c).length, 0);
   assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, total);
@@ -140,4 +140,33 @@ test("ics/todos.ics une los 7 países base, cada feriado oficial con su país en
   const uids = unfolded.match(/^UID:.*$/gm);
   assert.equal(new Set(uids).size, uids.length);
   assert.ok(!unfolded.includes("Lunes de Carnaval"));
+});
+
+test("Honduras: el 3, 12 y 21 de octubre se descansan el primer miércoles, jueves y viernes de octubre (Decreto 78-2015)", () => {
+  const offDates = (c, y) => off(c).filter(h => h.date.startsWith(y)).map(h => h.date);
+  const esperado = { 2027: ["2027-10-06", "2027-10-07", "2027-10-08"], 2028: ["2028-10-04", "2028-10-05", "2028-10-06"], 2029: ["2029-10-03", "2029-10-04", "2029-10-05"] };
+  for (const [y, fechas] of Object.entries(esperado)) {
+    assert.deepEqual(offDates("HN", y).filter(d => d.slice(5, 7) === "10"), fechas, "octubre " + y);
+  }
+  // Las fechas originales siguen visibles como conmemoración, no como descanso.
+  const all = data.countries.HN.holidays;
+  assert.ok(all.some(h => h.date === "2027-10-12" && !official(h)), "12 oct 2027 conmemorativo");
+  assert.ok(all.some(h => h.date === "2027-03-25" && h.localName === "Jueves Santo"));
+});
+
+test("El Salvador: 11 asuetos nacionales por año; 3 y 5 de agosto solo en San Salvador", () => {
+  for (const y of ["2027", "2028", "2029"]) {
+    assert.equal(off("SV").filter(h => h.date.startsWith(y)).length, 11, y);
+    for (const d of ["-08-03", "-08-05"]) {
+      const h = data.countries.SV.holidays.find(x => x.date === y + d);
+      assert.ok(h && !h.global && h.counties.includes("SV-SS"), y + d);
+    }
+  }
+});
+
+test("las capas base incluyen Honduras y El Salvador, también en ics/todos.ics", () => {
+  assert.deepEqual(DEFAULT_LAYERS, ["MX", "CO", "CR", "GT", "HN", "SV", "US", "NI", "PA"]);
+  const ics = fs.readFileSync(path.join(root, "ics", "todos.ics"), "utf8").replace(/\r\n /g, "");
+  assert.ok(ics.includes("SUMMARY:🇭🇳 Honduras: Feriado Morazánico"));
+  assert.ok(ics.includes("SUMMARY:🇸🇻 El Salvador: Día del Padre"));
 });

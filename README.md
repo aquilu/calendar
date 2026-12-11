@@ -12,7 +12,7 @@ Abre `index.html` en el navegador (funciona también sin servidor) o la versión
 - **Feriados:** al hacer clic en uno se ve el detalle (país, nombre en inglés, si es oficial). Si en un día hay más de los que caben, aparece "N más". En la vista Año, un día compartido por varios países se pinta con sus colores en porciones.
 - **Incluir regionales y no oficiales:** muestra también los feriados de algunos estados (EE. UU.), los bancarios y escolares (por ejemplo, el Jueves y el Viernes Santo en México) y los conmemorativos. Se ven sin relleno, solo con el punto o el borde de color.
 - **Compartir una vista:** la dirección guarda vista, mes y capas (por ejemplo `#/mes/2027-03/MX,CO,PA`); el botón de enlace la copia.
-- **Suscribirse a todos:** el botón del panel izquierdo da un solo calendario (`ics/todos.ics`) con los 7 países base; cada evento lleva la bandera y el país en el título. También descarga un `.ics` con las capas visibles.
+- **Suscribirse a todos:** el botón del panel izquierdo da un solo calendario (`ics/todos.ics`) con los 9 países base; cada evento lleva la bandera y el país en el título. También descarga un `.ics` con las capas visibles.
 - **Suscribirse por país (en la versión publicada):** el menú ⋮ da el enlace `…/ics/MX.ics` y un botón "Agregar a Google Calendar". La suscripción trae solo los feriados oficiales y se actualiza sola cuando se publican datos nuevos. En `ics/` están los de los 55 países.
 
 ## Publicar en GitHub Pages
@@ -27,6 +27,8 @@ El sitio es estático (sin compilación): basta con activar Pages en la rama `ma
 | México | calendarr.com | Corregido: 1 de mayo (no el 30 de abril); sin el 31 de diciembre; 1 de enero de 2028 agregado |
 | Costa Rica | Carta oficial MTSS (feriados_calendario_2027.pdf) | Agregado el 31 de agosto (Día de la Persona Negra) |
 | Guatemala | livinginguatemala.com, jibble.io | Día del Ejército trasladado al lunes (Decreto 19-2018); sin Domingo de Resurrección |
+| Honduras | Decreto 78-2015, El Heraldo, jibble | Corregido: el 3, 12 y 21 de octubre se descansan en el Feriado Morazánico (primer miércoles, jueves y viernes de octubre: 6–8 oct 2027, 4–6 oct 2028, 3–5 oct 2029); las fechas originales quedan como conmemorativas |
+| El Salvador | Código de Trabajo art. 190 (elsalvador.com, El Mundo) | Coincide: 11 asuetos nacionales (incluye Día de la Madre y del Padre); 3 y 5 de agosto solo en San Salvador |
 | Nicaragua | jibble.io (Ley 1272 de 2026) | Coincide (14 feriados) |
 | Panamá | Gaceta Oficial (vía BrowserOS) | Lunes de Carnaval y 4 de noviembre: solo oficinas públicas, por decreto anual (no oficiales); 9 de enero renombrado Día de la Soberanía Nacional |
 | EE. UU. | opm.gov | Coincide (11 federales, con días observados) |
