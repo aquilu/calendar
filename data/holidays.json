@@ -1,6 +1,6 @@
 {
  "source": "Nager.Date (date.nager.at)",
- "generated": "2026-12-11T01:05:53.363Z",
+ "generated": "2026-12-11T01:16:34.684Z",
  "years": [
   2027,
   2028,
@@ -10,7 +10,8 @@
  "verified": [
   2027,
   2028,
-  2029
+  2029,
+  2030
  ],
  "countries": {
   "AG": {
@@ -421,8 +422,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -433,8 +433,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -445,8 +444,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-06",
@@ -457,8 +455,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-10",
@@ -469,8 +466,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-05",
@@ -481,8 +477,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-06",
@@ -493,8 +488,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-09-12",
@@ -505,8 +499,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-01",
@@ -517,8 +510,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-09",
@@ -529,8 +521,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -541,8 +532,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -553,8 +543,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -1032,8 +1021,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-04",
@@ -1044,8 +1032,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -1056,8 +1043,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -1068,8 +1054,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -1080,8 +1065,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -1092,8 +1076,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-10",
@@ -1104,8 +1087,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-10",
@@ -1116,8 +1098,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-05",
@@ -1128,8 +1109,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-08",
@@ -1140,8 +1120,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-09",
@@ -1152,8 +1131,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-19",
@@ -1164,8 +1142,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -1176,8 +1153,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -1188,8 +1164,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -1733,8 +1708,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-04",
@@ -1745,8 +1719,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -1757,8 +1730,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-24",
@@ -1769,8 +1741,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-02",
@@ -1781,8 +1752,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -1793,8 +1763,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -1805,8 +1774,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-25",
@@ -1817,8 +1785,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-17",
@@ -1829,8 +1796,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-20",
@@ -1841,8 +1807,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-07-09",
@@ -1853,8 +1818,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-17",
@@ -1865,8 +1829,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-12",
@@ -1877,8 +1840,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-18",
@@ -1889,8 +1851,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-08",
@@ -1901,8 +1862,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -1913,8 +1873,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -2326,8 +2285,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-25",
@@ -2338,8 +2296,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-03-04",
@@ -2350,8 +2307,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-18",
@@ -2362,8 +2318,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -2374,8 +2329,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-21",
@@ -2386,8 +2340,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -2398,8 +2351,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-27",
@@ -2410,8 +2362,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-05-01",
@@ -2422,8 +2373,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -2434,8 +2384,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -2446,8 +2395,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -2458,8 +2406,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -2871,8 +2818,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-21",
@@ -2883,8 +2829,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -2895,8 +2840,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -2907,8 +2851,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-28",
@@ -2919,8 +2862,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-01",
@@ -2931,8 +2873,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-10",
@@ -2943,8 +2884,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-01",
@@ -2955,8 +2895,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-05",
@@ -2967,8 +2906,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-30",
@@ -2979,8 +2917,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -2991,8 +2928,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -3003,8 +2939,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     }
    ]
   },
@@ -3416,8 +3351,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-22",
@@ -3428,8 +3362,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -3440,8 +3373,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-08",
@@ -3452,8 +3384,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-30",
@@ -3464,8 +3395,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-10",
@@ -3476,8 +3406,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-14",
@@ -3488,8 +3417,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-15",
@@ -3500,8 +3428,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-10-09",
@@ -3512,8 +3439,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-01",
@@ -3524,8 +3450,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-11",
@@ -3536,8 +3461,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -3548,8 +3472,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -3895,8 +3818,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -3907,8 +3829,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-24",
@@ -3919,8 +3840,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-17",
@@ -3931,8 +3851,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-01",
@@ -3943,8 +3862,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-02",
@@ -3955,8 +3873,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-09-02",
@@ -3967,8 +3884,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-11",
@@ -3979,8 +3895,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -3991,8 +3906,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -4003,8 +3917,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -4416,8 +4329,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-02",
@@ -4428,8 +4340,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-03-04",
@@ -4440,8 +4351,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -4452,8 +4362,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -4464,8 +4373,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -4476,8 +4384,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-20",
@@ -4488,8 +4395,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-21",
@@ -4500,8 +4406,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-02",
@@ -4512,8 +4417,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-06",
@@ -4524,8 +4428,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-02",
@@ -4536,8 +4439,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -4548,8 +4450,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -5123,8 +5024,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -5135,8 +5035,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-21",
@@ -5147,8 +5046,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -5159,8 +5057,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-27",
@@ -5171,8 +5068,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-04-30",
@@ -5185,8 +5081,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-05-01",
@@ -5197,8 +5092,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -5209,8 +5103,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-09",
@@ -5221,8 +5114,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-01",
@@ -5235,8 +5127,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-05",
@@ -5247,8 +5138,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-09-06",
@@ -5261,8 +5151,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-16",
@@ -5275,8 +5164,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-06",
@@ -5289,8 +5177,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-25",
@@ -5301,8 +5188,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -5313,8 +5199,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -5837,8 +5722,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-04",
@@ -5850,8 +5734,7 @@
       "Bank",
       "Optional"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -5863,8 +5746,7 @@
       "Bank",
       "Optional"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -5875,8 +5757,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-21",
@@ -5887,8 +5768,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-21",
@@ -5899,8 +5779,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -5911,8 +5790,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-20",
@@ -5923,8 +5801,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-09",
@@ -5937,8 +5814,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-07",
@@ -5949,8 +5825,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-12",
@@ -5961,8 +5836,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-02",
@@ -5973,8 +5847,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-15",
@@ -5985,8 +5858,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-20",
@@ -5997,8 +5869,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-25",
@@ -6009,8 +5880,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -6400,8 +6270,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-04-01",
@@ -6412,8 +6281,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-04-19",
@@ -6424,8 +6292,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -6436,8 +6303,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-10",
@@ -6448,8 +6314,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-10",
@@ -6460,8 +6325,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-05",
@@ -6472,8 +6336,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-14",
@@ -6484,8 +6347,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -6496,8 +6358,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -6508,8 +6369,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -6987,8 +6847,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-15",
@@ -6999,8 +6858,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-03-11",
@@ -7011,8 +6869,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -7023,8 +6880,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-20",
@@ -7035,8 +6891,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -7047,8 +6902,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-29",
@@ -7059,8 +6913,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-01",
@@ -7071,8 +6924,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-09-10",
@@ -7083,8 +6935,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-09-21",
@@ -7095,8 +6946,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-14",
@@ -7107,8 +6957,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-11-19",
@@ -7119,8 +6968,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-25",
@@ -7131,8 +6979,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -7143,8 +6990,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     }
    ]
   },
@@ -8413,8 +8259,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-18",
@@ -8431,8 +8276,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-02-18",
@@ -8445,8 +8289,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-02-18",
@@ -8459,8 +8302,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-02-18",
@@ -8473,8 +8315,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-03-17",
@@ -8487,8 +8328,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -8499,8 +8339,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -8514,8 +8353,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-23",
@@ -8528,8 +8366,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-20",
@@ -8542,8 +8379,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-20",
@@ -8554,8 +8390,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-06-21",
@@ -8568,8 +8403,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-06-24",
@@ -8582,8 +8416,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-24",
@@ -8596,8 +8429,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-01",
@@ -8608,8 +8440,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-12",
@@ -8622,8 +8453,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-05",
@@ -8636,8 +8466,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-05",
@@ -8654,8 +8483,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-05",
@@ -8669,8 +8497,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-05",
@@ -8683,8 +8510,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-05",
@@ -8697,8 +8523,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-05",
@@ -8711,8 +8536,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-19",
@@ -8725,8 +8549,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-19",
@@ -8739,8 +8562,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-09-02",
@@ -8751,8 +8573,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-09-30",
@@ -8763,8 +8584,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-14",
@@ -8775,8 +8595,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-11",
@@ -8789,8 +8608,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-11",
@@ -8811,8 +8629,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -8823,8 +8640,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -8841,8 +8657,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -9486,8 +9301,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -9498,8 +9312,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-20",
@@ -9510,8 +9323,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -9522,8 +9334,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-21",
@@ -9534,8 +9345,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-07",
@@ -9548,8 +9358,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-21",
@@ -9560,8 +9369,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-29",
@@ -9572,8 +9380,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-16",
@@ -9584,8 +9391,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-15",
@@ -9596,8 +9402,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-20",
@@ -9610,8 +9415,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-09-18",
@@ -9622,8 +9426,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-09-19",
@@ -9634,8 +9437,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-20",
@@ -9646,8 +9448,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-10-12",
@@ -9658,8 +9459,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-31",
@@ -9670,8 +9470,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-11-01",
@@ -9682,8 +9481,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-08",
@@ -9694,8 +9492,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -9706,8 +9503,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -10350,8 +10146,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-07",
@@ -10362,8 +10157,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-03-25",
@@ -10374,8 +10168,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-18",
@@ -10386,8 +10179,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -10398,8 +10190,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -10410,8 +10201,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-03",
@@ -10422,8 +10212,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-24",
@@ -10434,8 +10223,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-01",
@@ -10446,8 +10234,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-01",
@@ -10458,8 +10245,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-15",
@@ -10470,8 +10256,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-20",
@@ -10482,8 +10267,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-07",
@@ -10494,8 +10278,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-19",
@@ -10506,8 +10289,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-10-14",
@@ -10518,8 +10300,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-04",
@@ -10530,8 +10311,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-11",
@@ -10542,8 +10322,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-08",
@@ -10554,8 +10333,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -10566,8 +10344,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -10979,8 +10756,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-11",
@@ -10991,8 +10767,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-18",
@@ -11003,8 +10778,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -11015,8 +10789,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -11027,8 +10800,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-07-25",
@@ -11039,8 +10811,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-02",
@@ -11051,8 +10822,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-15",
@@ -11063,8 +10833,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-31",
@@ -11075,8 +10844,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-09-15",
@@ -11087,8 +10855,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-01",
@@ -11099,8 +10866,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -11111,8 +10877,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -11425,8 +11190,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-01-02",
@@ -11437,8 +11201,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -11449,8 +11212,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -11461,8 +11223,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-07-25",
@@ -11473,8 +11234,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-26",
@@ -11485,8 +11245,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-27",
@@ -11497,8 +11256,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-10-10",
@@ -11509,8 +11267,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -11521,8 +11278,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -12000,8 +11756,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-04",
@@ -12012,8 +11767,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -12024,8 +11778,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-21",
@@ -12036,8 +11789,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -12048,8 +11800,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-27",
@@ -12060,8 +11811,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-05-01",
@@ -12072,8 +11822,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -12084,8 +11833,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-09",
@@ -12096,8 +11844,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-02",
@@ -12108,8 +11855,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-10",
@@ -12120,8 +11866,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-25",
@@ -12132,8 +11877,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -12144,8 +11888,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-31",
@@ -12156,8 +11899,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     }
    ]
   },
@@ -12569,8 +12311,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-04",
@@ -12581,8 +12322,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -12593,8 +12333,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -12605,8 +12344,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -12617,8 +12355,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-06",
@@ -12629,8 +12366,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-10",
@@ -12641,8 +12377,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-05",
@@ -12653,8 +12388,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-04",
@@ -12665,8 +12399,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-05",
@@ -12677,8 +12410,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -12689,8 +12421,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -12701,8 +12432,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -13114,8 +12844,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-06",
@@ -13126,8 +12855,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-01-21",
@@ -13138,8 +12866,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-01-26",
@@ -13150,8 +12877,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-02-27",
@@ -13162,8 +12888,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -13174,8 +12899,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-29",
@@ -13186,8 +12910,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-20",
@@ -13198,8 +12921,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-16",
@@ -13210,8 +12932,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-24",
@@ -13222,8 +12943,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-04",
@@ -13234,8 +12954,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -13246,8 +12965,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -13626,8 +13344,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-04",
@@ -13638,8 +13355,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -13650,8 +13366,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -13662,8 +13377,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-03",
@@ -13674,8 +13388,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-24",
@@ -13686,8 +13399,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-09",
@@ -13698,8 +13410,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-11",
@@ -13710,8 +13421,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-01",
@@ -13722,8 +13432,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-04",
@@ -13734,8 +13443,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -13746,8 +13454,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -14126,8 +13833,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -14138,8 +13844,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-14",
@@ -14150,8 +13855,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-07",
@@ -14162,8 +13866,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-11-14",
@@ -14174,8 +13877,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-09",
@@ -14186,8 +13888,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -14198,8 +13899,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -14210,8 +13910,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-27",
@@ -14222,8 +13921,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-30",
@@ -14234,8 +13932,7 @@
      "types": [
       "Authorities"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-31",
@@ -14246,8 +13943,7 @@
      "types": [
       "Authorities"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     }
    ]
   },
@@ -14725,8 +14421,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-07",
@@ -14737,8 +14432,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -14749,8 +14443,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -14761,8 +14454,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -14773,8 +14465,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-10",
@@ -14785,8 +14476,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-20",
@@ -14797,8 +14487,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-01",
@@ -14809,8 +14498,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-12",
@@ -14821,8 +14509,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-13",
@@ -14833,8 +14520,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-19",
@@ -14845,8 +14531,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-25",
@@ -14857,8 +14542,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -14869,8 +14553,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -14881,8 +14564,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     }
    ]
   },
@@ -15294,8 +14976,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-22",
@@ -15306,8 +14987,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -15318,8 +14998,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-08",
@@ -15330,8 +15009,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-30",
@@ -15342,8 +15020,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-10",
@@ -15354,8 +15031,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-10",
@@ -15366,8 +15042,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-14",
@@ -15378,8 +15053,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-15",
@@ -15390,8 +15064,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-01",
@@ -15402,8 +15075,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-11",
@@ -15414,8 +15086,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -15426,8 +15097,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -15992,8 +15662,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-06",
@@ -16005,8 +15674,7 @@
       "Authorities",
       "Observance"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-18",
@@ -16017,8 +15685,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -16029,8 +15696,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-21",
@@ -16041,8 +15707,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -16053,8 +15718,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-17",
@@ -16065,8 +15729,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-30",
@@ -16077,8 +15740,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-31",
@@ -16091,8 +15753,7 @@
       "School",
       "Optional"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-06-09",
@@ -16103,8 +15764,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-10",
@@ -16115,8 +15775,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-21",
@@ -16127,8 +15786,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-24",
@@ -16141,8 +15799,7 @@
       "School",
       "Optional"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -16153,8 +15810,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -16165,8 +15821,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-31",
@@ -16179,8 +15834,7 @@
       "School",
       "Optional"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     }
    ]
   },
@@ -16592,8 +16246,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-22",
@@ -16604,8 +16257,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -16616,8 +16268,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-08",
@@ -16628,8 +16279,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-27",
@@ -16640,8 +16290,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -16652,8 +16301,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-10",
@@ -16664,8 +16312,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-14",
@@ -16676,8 +16323,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-15",
@@ -16688,8 +16334,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-01",
@@ -16700,8 +16345,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-11",
@@ -16712,8 +16356,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -16724,8 +16367,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -17143,8 +16785,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-18",
@@ -17155,8 +16796,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -17167,8 +16807,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-20",
@@ -17179,8 +16818,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -17191,8 +16829,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-07-01",
@@ -17203,8 +16840,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-15",
@@ -17215,8 +16851,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-20",
@@ -17227,8 +16862,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-01",
@@ -17239,8 +16873,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-24",
@@ -17252,8 +16885,7 @@
       "Public"
      ],
      "category": "religiosa",
-     "from": "12:00",
-     "calculated": true
+     "from": "12:00"
     },
     {
      "date": "2030-12-25",
@@ -17264,8 +16896,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-31",
@@ -17277,8 +16908,7 @@
       "Public"
      ],
      "category": "civica",
-     "from": "12:00",
-     "calculated": true
+     "from": "12:00"
     }
    ]
   },
@@ -17657,8 +17287,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-23",
@@ -17669,8 +17298,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -17681,8 +17309,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -17693,8 +17320,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -17705,8 +17331,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-05",
@@ -17717,8 +17342,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-05-26",
@@ -17729,8 +17353,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-07-01",
@@ -17741,8 +17364,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-01",
@@ -17753,8 +17375,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -17765,8 +17386,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -17777,8 +17397,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     }
    ]
   },
@@ -18245,8 +17864,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-14",
@@ -18257,8 +17875,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-18",
@@ -18269,8 +17886,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -18281,8 +17897,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-20",
@@ -18293,8 +17908,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -18305,8 +17919,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-09-15",
@@ -18317,8 +17930,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-02",
@@ -18329,8 +17941,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-03",
@@ -18341,8 +17952,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-04",
@@ -18353,8 +17963,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-12",
@@ -18365,8 +17974,7 @@
      "types": [
       "Observance"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-21",
@@ -18377,8 +17985,7 @@
      "types": [
       "Observance"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -18389,8 +17996,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -19066,8 +18672,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-02",
@@ -19078,8 +18683,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-01-06",
@@ -19090,8 +18694,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-03-04",
@@ -19102,8 +18705,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -19114,8 +18716,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-06",
@@ -19126,8 +18727,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-18",
@@ -19138,8 +18738,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -19150,8 +18749,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-21",
@@ -19162,8 +18760,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -19174,8 +18771,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-18",
@@ -19186,8 +18782,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-30",
@@ -19198,8 +18793,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-20",
@@ -19210,8 +18804,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-15",
@@ -19222,8 +18815,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-10-17",
@@ -19234,8 +18826,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-11-01",
@@ -19246,8 +18837,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-02",
@@ -19258,8 +18848,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-18",
@@ -19270,8 +18859,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-05",
@@ -19282,8 +18870,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -19294,8 +18881,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -19641,8 +19227,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-06",
@@ -19653,8 +19238,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -19665,8 +19249,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -19677,8 +19260,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-23",
@@ -19689,8 +19271,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-01",
@@ -19701,8 +19282,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-06",
@@ -19713,8 +19293,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-21",
@@ -19725,8 +19304,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -19737,8 +19315,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -19749,8 +19326,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -20195,8 +19771,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-02",
@@ -20207,8 +19782,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-28",
@@ -20219,8 +19793,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-04-19",
@@ -20231,8 +19804,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -20243,8 +19815,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-06",
@@ -20255,8 +19826,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-10",
@@ -20267,8 +19837,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-05",
@@ -20279,8 +19848,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-06",
@@ -20291,8 +19859,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-09-16",
@@ -20303,8 +19870,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-19",
@@ -20315,8 +19881,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -20327,8 +19892,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -20339,8 +19903,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -20719,8 +20282,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-28",
@@ -20731,8 +20293,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-03-06",
@@ -20743,8 +20304,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -20755,8 +20315,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -20767,8 +20326,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-06",
@@ -20779,8 +20337,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-20",
@@ -20791,8 +20348,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-07-01",
@@ -20803,8 +20359,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-11",
@@ -20815,8 +20370,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -20827,8 +20381,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -20839,8 +20392,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -21252,8 +20804,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-22",
@@ -21264,8 +20815,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -21276,8 +20826,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -21288,8 +20837,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -21300,8 +20848,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-06-10",
@@ -21312,8 +20859,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-20",
@@ -21324,8 +20870,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-01",
@@ -21336,8 +20881,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-05",
@@ -21348,8 +20892,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-13",
@@ -21360,8 +20903,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -21372,8 +20914,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -21384,8 +20925,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -21764,8 +21304,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-22",
@@ -21776,8 +21315,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -21788,8 +21326,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-08",
@@ -21800,8 +21337,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-28",
@@ -21812,8 +21348,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -21824,8 +21359,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-10",
@@ -21836,8 +21370,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-14",
@@ -21848,8 +21381,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-01",
@@ -21860,8 +21392,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-11",
@@ -21872,8 +21403,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -21884,8 +21414,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -22330,8 +21859,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-22",
@@ -22342,8 +21870,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -22354,8 +21881,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-08",
@@ -22366,8 +21892,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-22",
@@ -22378,8 +21903,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -22390,8 +21914,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-10",
@@ -22402,8 +21925,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-14",
@@ -22414,8 +21936,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-07-21",
@@ -22426,8 +21947,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-15",
@@ -22438,8 +21958,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-01",
@@ -22450,8 +21969,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-11",
@@ -22462,8 +21980,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -22474,8 +21991,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -22887,8 +22403,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-18",
@@ -22899,8 +22414,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -22911,8 +22425,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -22923,8 +22436,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-06",
@@ -22935,8 +22447,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-10",
@@ -22947,8 +22458,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-11",
@@ -22959,8 +22469,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-10",
@@ -22971,8 +22480,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-05",
@@ -22983,8 +22491,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -22995,8 +22502,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -23007,8 +22513,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-31",
@@ -23019,8 +22524,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     }
    ]
   },
@@ -23345,8 +22849,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-04",
@@ -23357,8 +22860,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-03-18",
@@ -23369,8 +22871,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-18",
@@ -23383,8 +22884,7 @@
       "School",
       "Authorities"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -23397,8 +22897,7 @@
       "School",
       "Authorities"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -23409,8 +22908,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-09-16",
@@ -23421,8 +22919,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-01",
@@ -23433,8 +22930,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-18",
@@ -23445,8 +22941,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -23457,8 +22952,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -24068,8 +23562,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-18",
@@ -24080,8 +23573,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-01",
@@ -24092,8 +23584,7 @@
      "types": [
       "Authorities"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-02-02",
@@ -24104,8 +23595,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-21",
@@ -24116,8 +23606,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-18",
@@ -24128,8 +23617,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -24140,8 +23628,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -24152,8 +23639,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-27",
@@ -24164,8 +23650,7 @@
      "types": [
       "Authorities"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-30",
@@ -24176,8 +23661,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-07-19",
@@ -24188,8 +23672,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-14",
@@ -24200,8 +23683,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-15",
@@ -24212,8 +23694,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-12",
@@ -24224,8 +23705,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-11-08",
@@ -24236,8 +23716,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-08",
@@ -24248,8 +23727,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -24260,8 +23738,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-31",
@@ -24272,8 +23749,7 @@
      "types": [
       "Observance"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     }
    ]
   },
@@ -24787,8 +24263,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-09",
@@ -24799,8 +24274,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-03-04",
@@ -24811,8 +24285,7 @@
      "types": [
       "Optional"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -24823,8 +24296,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -24835,8 +24307,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -24847,8 +24318,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-04",
@@ -24860,8 +24330,7 @@
       "School",
       "Authorities"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-04",
@@ -24872,8 +24341,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-05",
@@ -24884,8 +24352,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-10",
@@ -24896,8 +24363,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-28",
@@ -24908,8 +24374,7 @@
      "types": [
       "Observance"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-02",
@@ -24920,8 +24385,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-09",
@@ -24932,8 +24396,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-20",
@@ -24944,8 +24407,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -24956,8 +24418,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -25534,8 +24995,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-18",
@@ -25546,8 +25006,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -25558,8 +25017,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-21",
@@ -25570,8 +25028,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -25582,8 +25039,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-07",
@@ -25594,8 +25050,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-29",
@@ -25606,8 +25061,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-23",
@@ -25618,8 +25072,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-28",
@@ -25630,8 +25083,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-07-29",
@@ -25642,8 +25094,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-06",
@@ -25654,8 +25105,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-30",
@@ -25666,8 +25116,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-10-08",
@@ -25678,8 +25127,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-01",
@@ -25690,8 +25138,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-08",
@@ -25702,8 +25149,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-09",
@@ -25714,8 +25160,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -25726,8 +25171,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -26106,8 +25550,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-22",
@@ -26118,8 +25561,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -26130,8 +25572,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-08",
@@ -26142,8 +25583,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-30",
@@ -26154,8 +25594,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-10",
@@ -26166,8 +25605,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-14",
@@ -26178,8 +25616,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-15",
@@ -26190,8 +25627,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-01",
@@ -26202,8 +25638,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-11",
@@ -26214,8 +25649,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -26226,8 +25660,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -26936,8 +26369,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-06",
@@ -26948,8 +26380,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-01-14",
@@ -26960,8 +26391,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-01-21",
@@ -26972,8 +26402,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-18",
@@ -26984,8 +26413,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-18",
@@ -26996,8 +26424,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-03-22",
@@ -27008,8 +26435,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-15",
@@ -27020,8 +26446,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-04-19",
@@ -27032,8 +26457,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-27",
@@ -27044,8 +26468,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-07-04",
@@ -27056,8 +26479,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-07-15",
@@ -27068,8 +26490,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-25",
@@ -27080,8 +26501,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-07-27",
@@ -27092,8 +26512,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-09-02",
@@ -27104,8 +26523,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-14",
@@ -27116,8 +26534,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-11",
@@ -27128,8 +26545,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-19",
@@ -27140,8 +26556,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-28",
@@ -27152,8 +26567,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-24",
@@ -27164,8 +26578,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -27176,8 +26589,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -27589,8 +27001,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-01",
@@ -27601,8 +27012,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-18",
@@ -27613,8 +27023,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -27625,8 +27034,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -27637,8 +27045,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-14",
@@ -27649,8 +27056,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-15",
@@ -27661,8 +27067,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-12",
@@ -27673,8 +27078,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-15",
@@ -27685,8 +27089,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-09-29",
@@ -27697,8 +27100,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-08",
@@ -27709,8 +27111,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -27721,8 +27122,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -28365,8 +27765,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-06",
@@ -28377,8 +27776,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-01-20",
@@ -28389,8 +27787,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-02-03",
@@ -28401,8 +27798,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-25",
@@ -28413,8 +27809,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -28425,8 +27820,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-21",
@@ -28437,8 +27831,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -28449,8 +27842,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -28461,8 +27853,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -28473,8 +27864,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-05",
@@ -28485,8 +27875,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-01",
@@ -28497,8 +27886,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-08",
@@ -28509,8 +27897,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-09",
@@ -28521,8 +27908,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-10-10",
@@ -28533,8 +27919,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-10-20",
@@ -28545,8 +27930,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-11-25",
@@ -28557,8 +27941,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -28569,8 +27952,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -28581,8 +27963,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     }
    ]
   },
@@ -29039,8 +28420,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-18",
@@ -29051,8 +28431,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -29063,8 +28442,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-20",
@@ -29075,8 +28453,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -29087,8 +28464,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-10",
@@ -29099,8 +28475,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-17",
@@ -29111,8 +28486,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-03",
@@ -29125,8 +28499,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-05",
@@ -29139,8 +28512,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-06",
@@ -29151,8 +28523,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-09-15",
@@ -29163,8 +28534,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-02",
@@ -29175,8 +28545,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -29187,8 +28556,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -29666,8 +29034,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -29678,8 +29045,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-21",
@@ -29690,8 +29056,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -29702,8 +29067,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-27",
@@ -29714,8 +29078,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-04-30",
@@ -29726,8 +29089,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-01",
@@ -29738,8 +29100,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -29750,8 +29111,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-09",
@@ -29762,8 +29122,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-07-01",
@@ -29774,8 +29133,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-14",
@@ -29786,8 +29144,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-11",
@@ -29798,8 +29155,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-25",
@@ -29810,8 +29166,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -29822,8 +29177,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -30235,8 +29589,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-11",
@@ -30247,8 +29600,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -30259,8 +29611,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -30271,8 +29622,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-27",
@@ -30283,8 +29633,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-05-27",
@@ -30295,8 +29644,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-01",
@@ -30307,8 +29655,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-26",
@@ -30319,8 +29666,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-27",
@@ -30331,8 +29677,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-10-14",
@@ -30343,8 +29688,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-25",
@@ -30355,8 +29699,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -30367,8 +29710,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -30780,8 +30122,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-30",
@@ -30792,8 +30133,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -30804,8 +30144,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -30816,8 +30155,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-30",
@@ -30828,8 +30166,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-06-19",
@@ -30840,8 +30177,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-20",
@@ -30852,8 +30188,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-01",
@@ -30864,8 +30199,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-31",
@@ -30876,8 +30210,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-24",
@@ -30888,8 +30221,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -30900,8 +30232,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -30912,8 +30243,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -31596,8 +30926,7 @@
       "Public",
       "Bank"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-21",
@@ -31609,8 +30938,7 @@
       "Public",
       "Bank"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-12",
@@ -31631,8 +30959,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-02-18",
@@ -31644,8 +30971,7 @@
       "Public",
       "Bank"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-19",
@@ -31669,8 +30995,7 @@
       "Public",
       "Optional"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-08",
@@ -31684,8 +31009,7 @@
       "School",
       "Authorities"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-05-27",
@@ -31697,8 +31021,7 @@
       "Public",
       "Bank"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-19",
@@ -31710,8 +31033,7 @@
       "Public",
       "Bank"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-07-04",
@@ -31723,8 +31045,7 @@
       "Public",
       "Bank"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-02",
@@ -31736,8 +31057,7 @@
       "Public",
       "Bank"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-14",
@@ -31749,8 +31069,7 @@
       "Public",
       "Bank"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-14",
@@ -31781,8 +31100,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-11-11",
@@ -31794,8 +31112,7 @@
       "Public",
       "Bank"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-28",
@@ -31807,8 +31124,7 @@
       "Public",
       "Bank"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -31820,8 +31136,7 @@
       "Public",
       "Bank"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -32332,8 +31647,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-06",
@@ -32344,8 +31658,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-03-04",
@@ -32356,8 +31669,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -32368,8 +31680,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-04-18",
@@ -32380,8 +31691,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -32392,8 +31702,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -32404,8 +31713,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -32416,8 +31724,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-18",
@@ -32428,8 +31735,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-19",
@@ -32440,8 +31746,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-18",
@@ -32452,8 +31757,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-08-25",
@@ -32464,8 +31768,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-10-12",
@@ -32476,8 +31779,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-11-02",
@@ -32488,8 +31790,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-12-25",
@@ -32500,8 +31801,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -32913,8 +32213,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-04",
@@ -32925,8 +32224,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -32937,8 +32235,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-14",
@@ -32949,8 +32246,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-04-19",
@@ -32961,8 +32257,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -32973,8 +32268,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-01",
@@ -32985,8 +32279,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-10",
@@ -32997,8 +32290,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-05",
@@ -33009,8 +32301,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-27",
@@ -33021,8 +32312,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -33033,8 +32323,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -33045,8 +32334,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -34184,8 +33472,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-06",
@@ -34196,8 +33483,7 @@
      "types": [
       "Bank"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-01-14",
@@ -34208,8 +33494,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-01-15",
@@ -34220,8 +33505,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-02-12",
@@ -34232,8 +33516,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-03-04",
@@ -34244,8 +33527,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-05",
@@ -34256,8 +33538,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-08",
@@ -34268,8 +33549,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-03-19",
@@ -34280,8 +33560,7 @@
      "types": [
       "Bank"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-03-21",
@@ -34292,8 +33571,7 @@
      "types": [
       "Observance"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-31",
@@ -34304,8 +33582,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-04-19",
@@ -34316,8 +33593,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-05-01",
@@ -34328,8 +33604,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-03",
@@ -34340,8 +33615,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-05-12",
@@ -34352,8 +33626,7 @@
      "types": [
       "Observance"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-05-30",
@@ -34364,8 +33637,7 @@
      "types": [
       "Bank"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-16",
@@ -34376,8 +33648,7 @@
      "types": [
       "Observance"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-20",
@@ -34388,8 +33659,7 @@
      "types": [
       "Bank"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-24",
@@ -34400,8 +33670,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-06-27",
@@ -34412,8 +33681,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-05",
@@ -34424,8 +33692,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-07-21",
@@ -34436,8 +33703,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-24",
@@ -34448,8 +33714,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-07-25",
@@ -34460,8 +33725,7 @@
      "types": [
       "Observance"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-08-03",
@@ -34472,8 +33736,7 @@
      "types": [
       "Observance"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-08",
@@ -34484,8 +33747,7 @@
      "types": [
       "Observance"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-09-24",
@@ -34496,8 +33758,7 @@
      "types": [
       "Observance"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-10-12",
@@ -34508,8 +33769,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-11-01",
@@ -34520,8 +33780,7 @@
      "types": [
       "Bank"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-11-02",
@@ -34532,8 +33791,7 @@
      "types": [
       "Observance"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-08",
@@ -34544,8 +33802,7 @@
      "types": [
       "Bank"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-24",
@@ -34556,8 +33813,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-25",
@@ -34568,8 +33824,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-31",
@@ -34580,8 +33835,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     }
    ]
   },
@@ -35059,8 +34313,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-07",
@@ -35071,8 +34324,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-04-19",
@@ -35083,8 +34335,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -35095,8 +34346,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-10",
@@ -35107,8 +34357,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-06-14",
@@ -35119,8 +34368,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-07-01",
@@ -35131,8 +34379,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-08-05",
@@ -35143,8 +34390,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-06",
@@ -35155,8 +34401,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-08-07",
@@ -35167,8 +34412,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-21",
@@ -35179,8 +34423,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-11-25",
@@ -35191,8 +34434,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-12-25",
@@ -35203,8 +34445,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -35215,8 +34456,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   },
@@ -35826,8 +35066,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-01-06",
@@ -35838,8 +35077,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-01-21",
@@ -35850,8 +35088,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-02-18",
@@ -35862,8 +35099,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-03-31",
@@ -35874,8 +35110,7 @@
      "types": [
       "Public"
      ],
-     "category": null,
-     "calculated": true
+     "category": null
     },
     {
      "date": "2030-04-18",
@@ -35886,8 +35121,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-19",
@@ -35898,8 +35132,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-04-22",
@@ -35910,8 +35143,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-05-27",
@@ -35922,8 +35154,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-06-19",
@@ -35934,8 +35165,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-07-03",
@@ -35946,8 +35176,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-07-04",
@@ -35958,8 +35187,7 @@
      "types": [
       "Public"
      ],
-     "category": "patria",
-     "calculated": true
+     "category": "patria"
     },
     {
      "date": "2030-09-02",
@@ -35970,8 +35198,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-10-14",
@@ -35982,8 +35209,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-11",
@@ -35994,8 +35220,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-11-28",
@@ -36006,8 +35231,7 @@
      "types": [
       "Public"
      ],
-     "category": "civica",
-     "calculated": true
+     "category": "civica"
     },
     {
      "date": "2030-12-25",
@@ -36018,8 +35242,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     },
     {
      "date": "2030-12-26",
@@ -36030,8 +35253,7 @@
      "types": [
       "Public"
      ],
-     "category": "religiosa",
-     "calculated": true
+     "category": "religiosa"
     }
    ]
   }

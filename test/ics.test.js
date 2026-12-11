@@ -83,3 +83,9 @@ test("sin tipo no se escribe CATEGORIES y sin hora no hay VTIMEZONE", () => {
   assert.ok(!ics.includes("CATEGORIES"));
   assert.ok(!ics.includes("VTIMEZONE"));
 });
+
+test("un feriado calculado lleva el aviso en la descripción", () => {
+  const ics = buildICS({ code: "XX", countryName: "Prueba", stamp: "20270101T000000Z",
+    holidays: [{ date: "2031-01-01", localName: "Año Nuevo", name: "New Year's Day", global: true, counties: null, types: ["Public"], calculated: true }] });
+  assert.match(parseEvents(ics)[0].DESCRIPTION, /Fecha calculada/);
+});
