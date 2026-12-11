@@ -13,6 +13,9 @@
   font-family: Roboto, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
   color: var(--ink);
   background: var(--surface);
+  --lw-bg: #e6f4ea;
+  --bridge-bg: #fef7e0;
+  --lw-ink: #137333;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
@@ -107,6 +110,28 @@ body.nav-closed .sidenav { visibility: hidden; }
 .kebab { width: 28px; height: 28px; opacity: 0; }
 .kebab svg { width: 18px; height: 18px; }
 .layer:hover .kebab, .layer:focus-within .kebab, .kebab[aria-expanded="true"] { opacity: 1; }
+/* Fines de semana largos y puentes */
+.breaks { padding-top: 12px; }
+.legend { list-style: none; margin: 8px 16px 0 24px; padding: 0; display: grid; gap: 6px; font-size: 12px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.lg-sw { width: 18px; height: 12px; border-radius: 3px; flex: none; }
+.lg-lw { background: var(--lw-bg); box-shadow: inset 0 3px 0 var(--lw-ink); }
+.lg-bridge { background: var(--bridge-bg); border: 1px dashed var(--lw-ink); }
+.mcell.lw { background: var(--lw-bg); }
+.mcell.bridge { background: var(--bridge-bg); }
+.lw-bar { display: flex; gap: 2px; height: 4px; margin: -2px -4px 0; }
+.lw-bar span { flex: 1; background: var(--c); }
+.mcell.lw .lw-bar + .mday { margin-top: 0; }
+.bridge-chip {
+  display: flex; align-items: center; gap: 4px; min-width: 0; height: 20px; padding: 0 6px; border-radius: 4px;
+  border: 1px dashed var(--lw-ink); background: #fff; color: var(--lw-ink); font-size: 12px; font-weight: 500; text-align: left; cursor: pointer;
+}
+.bridge-chip:hover { background: var(--hover); }
+.yday.lw { background-color: var(--lw-bg); }
+.yday.bridge { outline: 1.5px dashed var(--lw-ink); outline-offset: -1.5px; }
+.ag-bridge .ag-dot { background: none; box-shadow: inset 0 0 0 2px var(--c); border-radius: 3px; }
+.ag-bridge .ag-title { color: var(--lw-ink); }
+
 @media (hover: none) { .kebab { opacity: 1; } }
 .add { display: block; margin: 8px 16px 4px 24px; }
 .add select {

@@ -6,6 +6,15 @@ Cada cambio publicado sube la versión en `package.json` y agrega su sección ar
 
 ## [Sin publicar]
 
+## [1.6.0] - 2026-12-11
+### Agregado
+- **Fines de semana largos y puentes.** Nueva sección "Descansos" en el panel, activa por defecto:
+  - Fin de semana largo: tres o más días libres seguidos (sábado, domingo y feriados oficiales de día completo). En Mes se pinta el fondo y una franja con el color de cada país; en Año, el fondo del día; en Agenda, "🏖 N días" junto al feriado.
+  - Puente: un solo día hábil entre un feriado y el fin de semana (o entre dos feriados). Se marca con "🌉 Puente" y explica cuántos días descansarías si lo tomas.
+  - El detalle de cada feriado dice de qué fin de semana largo o puente forma parte.
+  - Se calcula con todos los feriados oficiales del país aunque se oculte un tipo; los de medio día (Guatemala, 24 y 31 de diciembre) no cuentan como día libre.
+- `src/longweekends.js` con 9 pruebas (México 2027, Colombia 2027 y 2030, EE. UU. 2027 y casos de borde).
+
 ## [1.5.0] - 2026-12-10
 ### Cambiado
 - 2030 pasa de calculado a **verificado** contra fuentes externas para los 9 países base (OPM, calendario-colombia.com, calendarr.com, timeanddate.com); sin cambios de fechas. Confirmado el doble festivo de Colombia el lunes 1 de julio de 2030. Diferencias justificadas en el README.

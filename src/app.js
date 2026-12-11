@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var DATA = window.HOLIDAY_DATA, C = window.Countries, ICS = window.CalendarICS, CAT = window.HolidayCategories;
+  var DATA = window.HOLIDAY_DATA, C = window.Countries, ICS = window.CalendarICS, CAT = window.HolidayCategories, LW = window.LongWeekends;
   var TYPE_ORDER = ["patria", "religiosa", "civica", "otro"];
   var TYPE_INFO = {
     patria: { icon: "🏛", label: "Fecha patria", plural: "Patrias" },
@@ -109,7 +109,7 @@
   function load() {
     var p = currentPeriod();
     var st = { view: "mes", year: p.year, month: p.month, showAll: false, layers: defaultLayers(C.DEFAULT_LAYERS),
-      types: { patria: true, religiosa: true, civica: true, otro: true } };
+      types: { patria: true, religiosa: true, civica: true, otro: true }, breaks: true };
     try {
       var s = JSON.parse(localStorage.getItem(STORE));
       if (s && Array.isArray(s.layers)) {
@@ -124,6 +124,7 @@
         st.showAll = !!s.showAll;
         if (s.types && typeof s.types === "object") TYPE_ORDER.forEach(function (t) { st.types[t] = s.types[t] !== false; });
         if (VIEWS[s.view]) st.view = s.view;
+        st.breaks = s.breaks !== false;
       }
     } catch (e) { /* sin estado guardado: se usan los valores de fábrica */ }
     applyHash(st, location.hash);
@@ -135,7 +136,7 @@
       state.layers.filter(function (l) { return l.visible; }).map(function (l) { return l.code; }).join(",");
   }
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ view: state.view, showAll: state.showAll, layers: state.layers, types: state.types, base: C.DEFAULT_LAYERS })); } catch (e) {}
+    try { localStorage.setItem(STORE, JSON.stringify({ view: state.view, showAll: state.showAll, layers: state.layers, types: state.types, breaks: state.breaks, base: C.DEFAULT_LAYERS })); } catch (e) {}
     var h = hashFor();
     if (location.hash !== h) history.replaceState(null, "", h);
   }
@@ -158,6 +159,66 @@
       map[k].sort(function (a, b) { return isOfficial(b.h) - isOfficial(a.h); });
     });
     return map;
+  }
+  // Fines de semana largos y puentes de las capas visibles. Se calculan con todos los
+  // feriados oficiales del país, sin importar los filtros: un día libre es libre aunque se oculte.
+  var breaksCache = {};
+  function breaksOf(code) {
+    if (!breaksCache[code]) breaksCache[code] = LW.analyze(DATA.countries[code].holidays.filter(isOfficial));
+    return breaksCache[code];
+  }
+  function eachDay(start, end, fn) {
+    for (var d = parse(start); isoOf(d) <= end; d.setDate(d.getDate() + 1)) fn(isoOf(d));
+  }
+  function buildBreaks() {
+    var out = { long: {}, bridge: {} };
+    if (!state.breaks || !LW) return out;
+    state.layers.forEach(function (l) {
+      if (!l.visible) return;
+      var r = breaksOf(l.code);
+      r.longWeekends.forEach(function (w) {
+        eachDay(w.start, w.end, function (date) { (out.long[date] = out.long[date] || []).push({ layer: l, run: w }); });
+      });
+      r.bridges.forEach(function (b) { (out.bridge[b.date] = out.bridge[b.date] || []).push({ layer: l, bridge: b }); });
+    });
+    return out;
+  }
+  function shortDate(date) { var d = parse(date); return DOW_LONG[d.getDay()] + " " + d.getDate() + " de " + MONTHS[d.getMonth()]; }
+  function rangeText(start, end) { return "del " + shortDate(start) + " al " + shortDate(end); }
+  function longText(w) { return "Fin de semana largo de " + w.days + " días, " + rangeText(w.start, w.end); }
+  function bridgeText(b) { return "Puente: si tomas el " + shortDate(b.date) + ", descansas " + b.days + " días, " + rangeText(b.start, b.end); }
+  function breakNotes(code, date) {
+    if (!state.breaks || !LW) return [];
+    var r = breaksOf(code), out = [];
+    r.longWeekends.forEach(function (w) { if (w.start <= date && date <= w.end) out.push({ icon: "🏖", text: longText(w) }); });
+    r.bridges.forEach(function (b) { if (b.start <= date && date <= b.end) out.push({ icon: "🌉", text: bridgeText(b) }); });
+    return out;
+  }
+  function bridgeChip(list, date) {
+    var b = btn("bridge-chip");
+    b.append(el("span", "chip-type", "🌉"), el("span", "chip-text", "Puente " + list.map(function (x) { return C.flag(x.layer.code); }).join("")));
+    var names = list.map(function (x) { return cname(x.layer.code); }).join(", ");
+    b.setAttribute("aria-label", "Puente en " + names + ", " + longDate(date));
+    b.title = "Puente en " + names;
+    b.addEventListener("click", function (e) { e.stopPropagation(); openBridge(b, list, date); });
+    return b;
+  }
+  function openBridge(anchor, list, date) {
+    var box = el("div", "ev");
+    box.append(closeBtn());
+    var r1 = el("div", "ev-row");
+    var t = el("div");
+    t.append(el("h3", "ev-title", "Puente"), el("p", "ev-date", longDate(date)));
+    r1.append(el("span", "ev-icon", "🌉"), t);
+    box.append(r1);
+    list.forEach(function (x) {
+      var r = el("div", "ev-row");
+      var sq = el("span", "ev-color"); setColor(sq, x.layer.color);
+      r.append(sq, el("span", null, C.flag(x.layer.code) + " " + cname(x.layer.code) + ": día hábil entre feriado y fin de semana. Si lo tomas, descansas " +
+        x.bridge.days + " días, " + rangeText(x.bridge.start, x.bridge.end) + "."));
+      box.append(r);
+    });
+    openPopover(anchor, box, "Puente");
   }
   function subUrl(code) { return new URL("ics/" + code + ".ics", location.href.split("#")[0]).href; }
   function gcalUrl(code) { return "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(subUrl(code).replace(/^https?:\/\//, "webcal://")); }
@@ -246,6 +307,11 @@
       : "Todo el día" + (tz ? " · zona " + tz : l.code === "US" ? " · varias zonas horarias" : "");
     r5.append(el("span", "ev-icon", "🕒"), el("span", null, zoneText));
     box.append(r1, r2, r3, r4, r5);
+    breakNotes(l.code, date).forEach(function (n) {
+      var rb = el("div", "ev-row");
+      rb.append(el("span", "ev-icon", n.icon), el("span", null, n.text));
+      box.append(rb);
+    });
     if (h.calculated) {
       var r6 = el("div", "ev-row");
       r6.append(el("span", "ev-icon", "ⓘ"), el("span", "ev-sub", "Fecha calculada: " + CALC_TEXT.replace(/^fechas calculadas /, "")));
@@ -396,6 +462,7 @@
     document.querySelectorAll(".views button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === state.view)); });
     $("view-select").value = state.view;
     $("show-all").checked = state.showAll;
+    $("breaks").checked = state.breaks;
   }
 
   // ---------- mini calendario ----------
@@ -486,7 +553,7 @@
   }
 
   // ---------- vistas ----------
-  function renderMonth(view, idx) {
+  function renderMonth(view, idx, br) {
     view.className = "view view-mes";
     var head = el("div", "mhead");
     DOW_HEAD.forEach(function (d) { head.append(el("div", null, d)); });
@@ -499,11 +566,21 @@
     var maxChips = Math.max(2, Math.floor((rowH - 34) / 24));
     dates.forEach(function (dt) {
       var date = isoOf(dt), items = idx[date] || [];
-      var cell = el("div", "mcell" + (dt.getMonth() !== state.month ? " out" : ""));
+      var lw = br.long[date], bridge = br.bridge[date];
+      var cell = el("div", "mcell" + (dt.getMonth() !== state.month ? " out" : "") + (lw ? " lw" : "") + (bridge ? " bridge" : ""));
+      var extra = (lw ? ", fin de semana largo en " + lw.map(function (x) { return cname(x.layer.code); }).join(", ") : "") +
+        (bridge ? ", puente en " + bridge.map(function (x) { return cname(x.layer.code); }).join(", ") : "");
       var num = btn("mday" + (date === TODAY ? " today" : ""), dt.getDate() === 1 ? dt.getDate() + " " + MONTHS[dt.getMonth()].slice(0, 3) : String(dt.getDate()),
-        longDate(date) + (items.length ? ", " + items.length + " feriado(s)" : ""));
+        longDate(date) + (items.length ? ", " + items.length + " feriado(s)" : "") + extra);
       num.addEventListener("click", function () { openDay(num, date, items); });
+      if (lw) {
+        var bar = el("div", "lw-bar");
+        bar.title = lw.map(function (x) { return cname(x.layer.code) + ": " + longText(x.run); }).join("\n");
+        lw.forEach(function (x) { var s = el("span"); setColor(s, x.layer.color); bar.append(s); });
+        cell.append(bar);
+      }
       cell.append(num);
+      if (bridge) cell.append(bridgeChip(bridge, date));
       var shown = items.length > maxChips ? maxChips - 1 : maxChips;
       items.slice(0, shown).forEach(function (it) { cell.append(chip(it, date)); });
       if (items.length > shown) {
@@ -515,7 +592,7 @@
     });
     view.append(head, grid);
   }
-  function renderYear(view, idx) {
+  function renderYear(view, idx, br) {
     view.className = "view view-ano";
     var grid = el("div", "ygrid");
     for (var m = 0; m < 12; m++) (function (m) {
@@ -538,6 +615,18 @@
           cell = el("span", "yday", String(d));
         }
         if (date === TODAY) cell.classList.add("today");
+        if (br.long[date]) { cell.classList.add("lw"); if (!items) cell.title = "Fin de semana largo en " + br.long[date].map(function (x) { return cname(x.layer.code); }).join(", "); }
+        if (br.bridge[date]) {
+          cell.classList.add("bridge");
+          if (!items) {
+            var bl = br.bridge[date];
+            var bc = btn("yday bridge", String(d), longDate(date) + ": puente en " + bl.map(function (x) { return cname(x.layer.code); }).join(", "));
+            bc.addEventListener("click", function () { openBridge(bc, bl, date); });
+            if (date === TODAY) bc.classList.add("today");
+            if (br.long[date]) bc.classList.add("lw");
+            cell = bc;
+          }
+        }
         days.append(cell);
       })(d);
       box.append(title, days);
@@ -545,9 +634,10 @@
     })(m);
     view.append(grid);
   }
-  function renderAgenda(view, idx) {
+  function renderAgenda(view, idx, br) {
     view.className = "view view-agenda";
-    var dates = Object.keys(idx).filter(function (d) { return d.slice(0, 4) === String(state.year); }).sort();
+    var dates = Object.keys(idx).concat(Object.keys(br.bridge).filter(function (d) { return !idx[d]; }))
+      .filter(function (d) { return d.slice(0, 4) === String(state.year); }).sort();
     if (!dates.length) { view.append(el("p", "empty", "No hay feriados en las capas visibles para " + state.year + ".")); return; }
     var lastMonth = -1;
     dates.forEach(function (date) {
@@ -557,13 +647,22 @@
       var d = el("div", "ag-date" + (date === TODAY ? " today" : ""));
       d.append(el("span", "ag-num", String(dt.getDate())), el("span", "ag-dow", MONTHS[dt.getMonth()].slice(0, 3) + ", " + DOW_LONG[dt.getDay()].slice(0, 3)));
       var list = el("div", "ag-items");
-      idx[date].forEach(function (it) {
+      (br.bridge[date] || []).forEach(function (x) {
+        var b = btn("ag-item ag-bridge");
+        var dot = el("span", "ag-dot"); setColor(dot, x.layer.color);
+        b.append(dot, el("span", "ag-title", "🌉 Puente: " + x.bridge.days + " días de descanso"),
+          el("span", "ag-meta", C.flag(x.layer.code) + " " + cname(x.layer.code) + " · " + rangeText(x.bridge.start, x.bridge.end)));
+        b.addEventListener("click", function () { openBridge(b, [x], date); });
+        list.append(b);
+      });
+      (idx[date] || []).forEach(function (it) {
         var b = btn("ag-item" + (isOfficial(it.h) ? "" : " off"));
         var dot = el("span", "ag-dot"); setColor(dot, it.layer.color);
         var lab = labelFor(it.h);
         var tinfo = TYPE_INFO[typeOf(it.h)];
         b.append(dot, el("span", "ag-title", (tinfo.icon ? tinfo.icon + " " : "") + it.h.localName + (it.h.from ? " · desde " + it.h.from : "")),
-          el("span", "ag-meta", C.flag(it.layer.code) + " " + cname(it.layer.code) + " · " + tinfo.label + (lab ? " · " + lab : "")));
+          el("span", "ag-meta", C.flag(it.layer.code) + " " + cname(it.layer.code) + " · " + tinfo.label + (lab ? " · " + lab : "") +
+            ((br.long[date] || []).some(function (x) { return x.layer === it.layer; }) ? " · 🏖 " + (br.long[date].filter(function (x) { return x.layer === it.layer; })[0].run.days) + " días" : "")));
         b.addEventListener("click", function () { openEvent(b, it, date); });
         list.append(b);
       });
@@ -579,15 +678,15 @@
     save();
     var period = state.year + "-" + state.month;
     if (period !== lastPeriod) { mini.year = state.year; mini.month = state.month; lastPeriod = period; }
-    var idx = buildIndex();
+    var idx = buildIndex(), br = buildBreaks();
     renderHeader();
     renderLayers();
     renderTypes();
     renderMini(idx);
     var view = $("view"); view.textContent = "";
-    if (state.view === "ano") renderYear(view, idx);
-    else if (state.view === "agenda") renderAgenda(view, idx);
-    else renderMonth(view, idx);
+    if (state.view === "ano") renderYear(view, idx, br);
+    else if (state.view === "agenda") renderAgenda(view, idx, br);
+    else renderMonth(view, idx, br);
     if (VERIFIED.indexOf(state.year) === -1) {
       var note = el("div", "notice");
       note.setAttribute("role", "note");
@@ -619,6 +718,7 @@
   $("view-select").addEventListener("change", function (e) { state.view = e.target.value; update(); });
   $("share").addEventListener("click", function () { save(); copy(location.href, "Enlace de esta vista copiado"); });
   $("show-all").addEventListener("change", function (e) { state.showAll = e.target.checked; update(); });
+  $("breaks").addEventListener("change", function (e) { state.breaks = e.target.checked; update(); });
   $("add-country").addEventListener("change", function (e) {
     var code = e.target.value; if (!code) return;
     state.layers.push({ code: code, color: nextColor(), visible: true });

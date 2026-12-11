@@ -51,6 +51,14 @@
         <h2 class="sec-title">Tipo de feriado</h2>
         <ul id="type-list" class="layer-list"></ul>
       </section>
+      <section class="layers breaks">
+        <h2 class="sec-title">Descansos</h2>
+        <label class="check-row"><input type="checkbox" id="breaks"> Resaltar fines de semana largos y puentes</label>
+        <ul class="legend" aria-label="Leyenda">
+          <li><span class="lg-sw lg-lw" aria-hidden="true"></span> Fin de semana largo (3 días o más)</li>
+          <li><span class="lg-sw lg-bridge" aria-hidden="true"></span> Puente: un día hábil entre feriado y fin de semana</li>
+        </ul>
+      </section>
       <p id="source" class="source"></p>
     </aside>
     <div id="scrim" class="scrim" hidden></div>
@@ -64,6 +72,7 @@
   <script src="src/countries.js"></script>
   <script src="src/categories.js"></script>
   <script src="src/ics.js"></script>
+  <script src="src/longweekends.js"></script>
   <script src="src/app.js"></script>
 </body>
 </html>

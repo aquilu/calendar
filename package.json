@@ -1,6 +1,6 @@
 {
   "name": "feriados-america",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "Calendario de feriados por capas para países de América",
   "scripts": {
