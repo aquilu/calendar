@@ -47,6 +47,10 @@
         <label class="check-row"><input type="checkbox" id="show-all"> Incluir regionales y no oficiales</label>
         <button id="sub-all" class="sub-all" type="button" aria-haspopup="dialog" aria-expanded="false">Suscribirse a todos</button>
       </section>
+      <section class="layers types">
+        <h2 class="sec-title">Tipo de feriado</h2>
+        <ul id="type-list" class="layer-list"></ul>
+      </section>
       <p id="source" class="source"></p>
     </aside>
     <div id="scrim" class="scrim" hidden></div>
@@ -58,6 +62,7 @@
 
   <script src="data/holidays.js"></script>
   <script src="src/countries.js"></script>
+  <script src="src/categories.js"></script>
   <script src="src/ics.js"></script>
   <script src="src/app.js"></script>
 </body>

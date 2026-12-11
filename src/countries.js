@@ -23,7 +23,11 @@
     }));
   }
 
-  var api = { NAMES: NAMES, CODES: Object.keys(NAMES), DEFAULT_LAYERS: DEFAULT_LAYERS, flag: flag };
+  // Zona horaria principal (IANA) de los países base; null si el país tiene varias.
+  var TZ = { MX: "America/Mexico_City", CO: "America/Bogota", CR: "America/Costa_Rica", GT: "America/Guatemala",
+    HN: "America/Tegucigalpa", SV: "America/El_Salvador", US: null, NI: "America/Managua", PA: "America/Panama" };
+
+  var api = { NAMES: NAMES, CODES: Object.keys(NAMES), DEFAULT_LAYERS: DEFAULT_LAYERS, TZ: TZ, flag: flag };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Countries = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -170,3 +170,50 @@ test("las capas base incluyen Honduras y El Salvador, también en ics/todos.ics"
   assert.ok(ics.includes("SUMMARY:🇭🇳 Honduras: Feriado Morazánico"));
   assert.ok(ics.includes("SUMMARY:🇸🇻 El Salvador: Día del Padre"));
 });
+
+// ---- v1.3.0: tipo de feriado, medio día con zona horaria, CHANGELOG ----
+const BASE9 = ["MX", "CO", "CR", "GT", "HN", "SV", "US", "NI", "PA"];
+const catOf = (code, date, re) => {
+  const h = data.countries[code].holidays.find(x => x.date === date && (!re || re.test(x.localName)));
+  assert.ok(h, code + " " + date + " no existe");
+  return h.category;
+};
+
+test("todo feriado oficial de los países base tiene tipo: patria, religiosa o cívica", () => {
+  for (const c of BASE9) for (const h of off(c)) {
+    assert.ok(["patria", "religiosa", "civica"].includes(h.category), c + " " + h.date + " " + h.localName + " -> " + h.category);
+  }
+});
+
+test("el tipo de feriado coincide en casos conocidos", () => {
+  assert.equal(catOf("MX", "2027-09-16"), "patria");
+  assert.equal(catOf("CO", "2027-03-26"), "religiosa");
+  assert.equal(catOf("US", "2027-11-25"), "civica");
+  assert.equal(catOf("SV", "2027-06-17"), "civica");
+  assert.equal(catOf("HN", "2027-10-06"), "patria");
+  assert.equal(catOf("PA", "2027-12-08"), "civica");
+  assert.equal(catOf("CR", "2027-08-02"), "religiosa");
+  assert.equal(catOf("NI", "2027-12-08"), "religiosa");
+});
+
+test("Guatemala: Nochebuena y Fin de Año empiezan a mediodía", () => {
+  const h = data.countries.GT.holidays.find(x => x.date === "2027-12-24");
+  assert.equal(h.from, "12:00");
+  const ics = fs.readFileSync(path.join(root, "ics", "GT.ics"), "utf8").replace(/\r\n /g, "");
+  assert.match(ics, /DTSTART;TZID=America\/Guatemala:20271224T120000/);
+  assert.match(ics, /BEGIN:VTIMEZONE\r\nTZID:America\/Guatemala/);
+});
+
+test("el .ics publicado marca el tipo de cada feriado con CATEGORIES", () => {
+  const ics = fs.readFileSync(path.join(root, "ics", "MX.ics"), "utf8").replace(/\r\n /g, "");
+  const ev = ics.split("BEGIN:VEVENT").slice(1);
+  assert.ok(ev.every(e => /\r\nCATEGORIES:(Fecha patria|Religiosa|Cívica)\r\n/.test(e)), "falta CATEGORIES");
+  assert.match(ics, /SUMMARY:Día de la Independencia\r\n(?:.*\r\n)*?CATEGORIES:Fecha patria/);
+});
+
+test("la versión más reciente del CHANGELOG es la de package.json", () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+  const log = fs.readFileSync(path.join(root, "CHANGELOG.md"), "utf8");
+  const first = (log.match(/^## \[(\d+\.\d+\.\d+)\]/m) || [])[1];
+  assert.equal(first, pkg.version);
+});

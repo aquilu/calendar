@@ -67,3 +67,19 @@ test("normalize junta duplicados de fecha y nombre, y ordena por fecha", () => {
   assert.deepEqual(out[1].types, ["Public", "Optional"]);
   assert.equal(out[1].global, false);
 });
+
+test("un feriado de medio día es un evento con hora y zona del país, con su VTIMEZONE", () => {
+  const ics = buildICS({ code: "GT", countryName: "Guatemala", tz: "America/Guatemala", stamp: "20270101T000000Z",
+    holidays: [{ date: "2027-12-24", localName: "Nochebuena (desde mediodía)", name: "Christmas Eve", global: true, counties: null, types: ["Public"], category: "religiosa", from: "12:00" }] });
+  const [ev] = parseEvents(ics);
+  assert.equal(ev["DTSTART;TZID=America/Guatemala"], "20271224T120000");
+  assert.equal(ev["DTEND;TZID=America/Guatemala"], "20271225T000000");
+  assert.equal(ev.CATEGORIES, "Religiosa");
+  assert.match(ics, /BEGIN:VTIMEZONE\r\nTZID:America\/Guatemala\r\nBEGIN:STANDARD\r\nDTSTART:19700101T000000\r\nTZOFFSETFROM:-0600\r\nTZOFFSETTO:-0600/);
+});
+
+test("sin tipo no se escribe CATEGORIES y sin hora no hay VTIMEZONE", () => {
+  const ics = buildICS({ code: "XX", countryName: "Prueba", holidays: fixture, stamp: "20270101T000000Z" });
+  assert.ok(!ics.includes("CATEGORIES"));
+  assert.ok(!ics.includes("VTIMEZONE"));
+});

@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const require = createRequire(import.meta.url);
-const { NAMES, DEFAULT_LAYERS, flag } = require("../src/countries.js");
+const { NAMES, DEFAULT_LAYERS, TZ, flag } = require("../src/countries.js");
+const { categorize } = require("../src/categories.js");
 const { normalize, buildICS, buildCombinedICS } = require("../src/ics.js");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -64,24 +65,40 @@ for (const code of codes) {
     .map(h => (rename[h.localName] ? { ...h, localName: rename[h.localName] } : h))
     .map(h => (retype[h.localName] ? { ...h, types: retype[h.localName] } : h))
     .concat((ov.add || []).filter(h => years.includes(Number(h.date.slice(0, 4)))));
-  const holidays = normalize(list);
+  const holidays = normalize(list).map(h => {
+    const out = { ...h, category: categorize(h, ov.category) };
+    if (ov.from && ov.from[h.localName]) out.from = ov.from[h.localName];
+    return out;
+  });
   if (holidays.length) countries[code] = { name: NAMES[code], holidays };
 }
 
-const data = { source: "Nager.Date (date.nager.at)", generated: new Date().toISOString(), years, countries };
+// Si los datos no cambiaron, se conserva la fecha de generación (y los archivos no cambian).
+const prev = await readFile(path.join(ROOT, "data/holidays.json"), "utf8").then(JSON.parse, () => null);
+const same = prev && JSON.stringify({ years: prev.years, countries: prev.countries }) === JSON.stringify({ years, countries });
+const data = { source: "Nager.Date (date.nager.at)", generated: same ? prev.generated : new Date().toISOString(), years, countries };
+
+// Escribe un .ics solo si cambió algo más que la marca DTSTAMP.
+async function writeICS(file, text) {
+  const strip = s => s.replace(/^DTSTAMP:.*\r\n/gm, "");
+  const old = await readFile(file, "utf8").catch(() => null);
+  if (old !== null && strip(old) === strip(text)) return false;
+  await writeFile(file, text);
+  return true;
+}
 await mkdir(path.join(ROOT, "data"), { recursive: true });
 await mkdir(path.join(ROOT, "ics"), { recursive: true });
 await writeFile(path.join(ROOT, "data/holidays.json"), JSON.stringify(data, null, 1));
 await writeFile(path.join(ROOT, "data/holidays.js"), "window.HOLIDAY_DATA = " + JSON.stringify(data) + ";\n");
 const officialOnly = c => c.holidays.filter(h => h.global && h.types.includes("Public"));
 for (const [code, c] of Object.entries(countries)) {
-  await writeFile(path.join(ROOT, `ics/${code}.ics`), buildICS({ code, countryName: c.name, holidays: officialOnly(c) }));
+  await writeICS(path.join(ROOT, `ics/${code}.ics`), buildICS({ code, countryName: c.name, tz: TZ[code], holidays: officialOnly(c) }));
 }
 // Un solo calendario con los países base, para suscribirse a todos de una vez.
-await writeFile(path.join(ROOT, "ics/todos.ics"), buildCombinedICS({
+await writeICS(path.join(ROOT, "ics/todos.ics"), buildCombinedICS({
   name: "Feriados de América",
   countries: DEFAULT_LAYERS.filter(c => countries[c]).map(code => ({
-    code, countryName: countries[code].name, flag: flag(code), holidays: officialOnly(countries[code]) }))
+    code, countryName: countries[code].name, flag: flag(code), tz: TZ[code], holidays: officialOnly(countries[code]) }))
 }));
 console.log(`${Object.keys(countries).length} países, años ${years.join(", ")}`);
 console.log(Object.entries(countries).map(([c, v]) => `${c}:${v.holidays.length}`).join(" "));

@@ -60,17 +60,32 @@
       .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
+  // Zonas sin horario de verano: basta un bloque STANDARD con offset fijo.
+  var FIXED_OFFSETS = {
+    "America/Mexico_City": "-0600", "America/Bogota": "-0500", "America/Costa_Rica": "-0600",
+    "America/Guatemala": "-0600", "America/Tegucigalpa": "-0600", "America/El_Salvador": "-0600",
+    "America/Managua": "-0600", "America/Panama": "-0500"
+  };
+  var CATEGORY_LABELS = { patria: "Fecha patria", religiosa: "Religiosa", civica: "Cívica" };
+
+  function vtimezone(tz) {
+    var off = FIXED_OFFSETS[tz];
+    return ["BEGIN:VTIMEZONE", "TZID:" + tz, "BEGIN:STANDARD", "DTSTART:19700101T000000",
+      "TZOFFSETFROM:" + off, "TZOFFSETTO:" + off, "TZNAME:" + off.slice(0, 3), "END:STANDARD", "END:VTIMEZONE"];
+  }
+
   function stampNow() {
     return new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   }
 
-  // opts: { code, countryName, holidays, stamp? }
+  // opts: { code, countryName, holidays, tz?, stamp? }
+  // Un feriado con from ("12:00") y una zona conocida se escribe con hora; el resto, de día completo.
   function buildICS(opts) {
     return buildCalendar("Feriados " + opts.countryName, [opts], opts.stamp, false);
   }
 
   // Un solo calendario con varios países; cada título lleva bandera y país.
-  // opts: { name, countries: [{ code, countryName, flag?, holidays }], stamp? }
+  // opts: { name, countries: [{ code, countryName, flag?, tz?, holidays }], stamp? }
   function buildCombinedICS(opts) {
     return buildCalendar(opts.name, opts.countries, opts.stamp, true);
   }
@@ -88,24 +103,34 @@
     });
     // Con varios países se intercalan por fecha; con uno se respeta el orden recibido.
     if (groups.length > 1) events.sort(function (a, b) { return a.h.date < b.h.date ? -1 : a.h.date > b.h.date ? 1 : 0; });
+    var zones = [];
+    var body = [];
     events.forEach(function (ev) {
       var h = ev.h, opts = ev.g;
       var prefix = prefixed ? (opts.flag ? opts.flag + " " : "") + opts.countryName + ": " : "";
       var regional = !h.global;
       var desc = h.name + (regional && h.counties && h.counties.length
         ? "\nRegional: " + h.counties.join(", ") : "");
-      lines.push(
-        "BEGIN:VEVENT",
+      var timed = h.from && opts.tz && FIXED_OFFSETS[opts.tz];
+      var when;
+      if (timed) {
+        if (zones.indexOf(opts.tz) === -1) zones.push(opts.tz);
+        when = ["DTSTART;TZID=" + opts.tz + ":" + compact(h.date) + "T" + h.from.replace(":", "") + "00",
+                "DTEND;TZID=" + opts.tz + ":" + nextDay(h.date) + "T000000"];
+      } else {
+        when = ["DTSTART;VALUE=DATE:" + compact(h.date), "DTEND;VALUE=DATE:" + nextDay(h.date)];
+      }
+      body.push("BEGIN:VEVENT",
         "UID:" + h.date + "-" + opts.code + "-" + slug(h.localName) + "@feriados-america",
-        "DTSTAMP:" + stamp,
-        "DTSTART;VALUE=DATE:" + compact(h.date),
-        "DTEND;VALUE=DATE:" + nextDay(h.date),
-        "SUMMARY:" + escapeText(prefix + h.localName + (regional ? " (regional)" : "")),
-        "DESCRIPTION:" + escapeText(desc),
-        "TRANSP:TRANSPARENT",
-        "END:VEVENT"
-      );
+        "DTSTAMP:" + stamp);
+      body.push.apply(body, when);
+      body.push("SUMMARY:" + escapeText(prefix + h.localName + (regional ? " (regional)" : "")),
+        "DESCRIPTION:" + escapeText(desc));
+      if (h.category && CATEGORY_LABELS[h.category]) body.push("CATEGORIES:" + escapeText(CATEGORY_LABELS[h.category]));
+      body.push("TRANSP:TRANSPARENT", "END:VEVENT");
     });
+    zones.forEach(function (tz) { lines.push.apply(lines, vtimezone(tz)); });
+    lines.push.apply(lines, body);
     lines.push("END:VCALENDAR");
     return lines.map(fold).join("\r\n") + "\r\n";
   }

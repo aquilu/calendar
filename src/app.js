@@ -1,6 +1,14 @@
 (function () {
   "use strict";
-  var DATA = window.HOLIDAY_DATA, C = window.Countries, ICS = window.CalendarICS;
+  var DATA = window.HOLIDAY_DATA, C = window.Countries, ICS = window.CalendarICS, CAT = window.HolidayCategories;
+  var TYPE_ORDER = ["patria", "religiosa", "civica", "otro"];
+  var TYPE_INFO = {
+    patria: { icon: "🏛", label: "Fecha patria", plural: "Patrias" },
+    religiosa: { icon: "✝", label: "Religiosa", plural: "Religiosas" },
+    civica: { icon: "", label: "Cívica", plural: "Cívicas y sociales" },
+    otro: { icon: "", label: "Sin clasificar", plural: "Otras" }
+  };
+  function typeOf(h) { return h.category || "otro"; }
   var STORE = "feriados-america:v2";
   var PALETTE = ["#0b8043", "#d50000", "#3f51b5", "#f4511e", "#8e24aa", "#039be5", "#e4c441",
                  "#e67c73", "#33b679", "#616161", "#7986cb", "#795548", "#f6bf26", "#009688"];
@@ -98,7 +106,8 @@
   }
   function load() {
     var p = currentPeriod();
-    var st = { view: "mes", year: p.year, month: p.month, showAll: false, layers: defaultLayers(C.DEFAULT_LAYERS) };
+    var st = { view: "mes", year: p.year, month: p.month, showAll: false, layers: defaultLayers(C.DEFAULT_LAYERS),
+      types: { patria: true, religiosa: true, civica: true, otro: true } };
     try {
       var s = JSON.parse(localStorage.getItem(STORE));
       if (s && Array.isArray(s.layers)) {
@@ -111,6 +120,7 @@
           }
         });
         st.showAll = !!s.showAll;
+        if (s.types && typeof s.types === "object") TYPE_ORDER.forEach(function (t) { st.types[t] = s.types[t] !== false; });
         if (VIEWS[s.view]) st.view = s.view;
       }
     } catch (e) { /* sin estado guardado: se usan los valores de fábrica */ }
@@ -123,7 +133,7 @@
       state.layers.filter(function (l) { return l.visible; }).map(function (l) { return l.code; }).join(",");
   }
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ view: state.view, showAll: state.showAll, layers: state.layers, base: C.DEFAULT_LAYERS })); } catch (e) {}
+    try { localStorage.setItem(STORE, JSON.stringify({ view: state.view, showAll: state.showAll, layers: state.layers, types: state.types, base: C.DEFAULT_LAYERS })); } catch (e) {}
     var h = hashFor();
     if (location.hash !== h) history.replaceState(null, "", h);
   }
@@ -133,7 +143,7 @@
   function holidaysOf(code, year) {
     var p = String(year);
     return DATA.countries[code].holidays.filter(function (h) {
-      return (year == null || h.date.slice(0, 4) === p) && (state.showAll || isOfficial(h));
+      return (year == null || h.date.slice(0, 4) === p) && (state.showAll || isOfficial(h)) && state.types[typeOf(h)];
     });
   }
   function buildIndex() {
@@ -225,7 +235,15 @@
     var r3 = el("div", "ev-row");
     var lab = labelFor(h);
     r3.append(el("span", "ev-icon", "•"), el("span", "tag" + (lab ? "" : " ok"), lab ? "No oficial · " + lab : "Feriado oficial"));
-    box.append(r1, r2, r3);
+    var info = TYPE_INFO[typeOf(h)];
+    var r4 = el("div", "ev-row");
+    r4.append(el("span", "ev-icon", info.icon || "◦"), el("span", null, "Tipo: " + info.label));
+    var r5 = el("div", "ev-row");
+    var tz = C.TZ && C.TZ[l.code];
+    var zoneText = h.from ? "Desde las " + h.from + " (hora de " + cname(l.code) + (tz ? ", " + tz : "") + ")"
+      : "Todo el día" + (tz ? " · zona " + tz : l.code === "US" ? " · varias zonas horarias" : "");
+    r5.append(el("span", "ev-icon", "🕒"), el("span", null, zoneText));
+    box.append(r1, r2, r3, r4, r5);
     openPopover(anchor, box, h.localName);
   }
   function openDay(anchor, date, items) {
@@ -306,7 +324,7 @@
     if (!vis.length) { toast("No hay capas visibles"); return; }
     var text = ICS.buildCombinedICS({
       name: "Feriados de América",
-      countries: vis.map(function (l) { return { code: l.code, countryName: cname(l.code), flag: C.flag(l.code), holidays: holidaysOf(l.code, null) }; })
+      countries: vis.map(function (l) { return { code: l.code, countryName: cname(l.code), flag: C.flag(l.code), tz: C.TZ[l.code], holidays: holidaysOf(l.code, null) }; })
     });
     saveFile(text, "feriados-america-" + MIN + "-" + MAX + ".ics");
   }
@@ -318,7 +336,7 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
   function downloadICS(code) {
-    saveFile(ICS.buildICS({ code: code, countryName: cname(code), holidays: holidaysOf(code, null) }),
+    saveFile(ICS.buildICS({ code: code, countryName: cname(code), tz: C.TZ[code], holidays: holidaysOf(code, null) }),
       "feriados-" + code + "-" + MIN + "-" + MAX + ".ics");
   }
 
@@ -327,9 +345,12 @@
     var off = !isOfficial(it.h);
     var b = btn("chip" + (off ? " off" : ""));
     setColor(b, it.layer.color);
-    b.append(el("span", "chip-flag", C.flag(it.layer.code)), el("span", "chip-text", it.h.localName));
+    b.append(el("span", "chip-flag", C.flag(it.layer.code)));
+    var ti = TYPE_INFO[typeOf(it.h)];
+    if (ti.icon) b.append(el("span", "chip-type", ti.icon));
+    b.append(el("span", "chip-text", it.h.localName));
     b.setAttribute("aria-label", cname(it.layer.code) + ": " + it.h.localName + (off ? " (no oficial)" : "") + ", " + longDate(date));
-    b.title = cname(it.layer.code) + " · " + it.h.localName;
+    b.title = cname(it.layer.code) + " · " + it.h.localName + " · " + ti.label;
     b.addEventListener("click", function (e) { e.stopPropagation(); openEvent(b, it, date); });
     return b;
   }
@@ -438,6 +459,25 @@
     sel.disabled = sel.options.length === 1;
   }
 
+  function renderTypes() {
+    var ul = $("type-list"); ul.textContent = "";
+    var visible = state.layers.filter(function (l) { return l.visible; });
+    var hasOther = visible.some(function (l) {
+      return DATA.countries[l.code].holidays.some(function (h) { return !h.category && (state.showAll || isOfficial(h)); });
+    });
+    TYPE_ORDER.forEach(function (t) {
+      if (t === "otro" && !hasOther) return;
+      var li = el("li", "layer");
+      var lab = el("label", "layer-label");
+      var cb = el("input"); cb.type = "checkbox"; cb.checked = state.types[t];
+      cb.addEventListener("change", function () { state.types[t] = cb.checked; update(); });
+      var box = el("span", "box"); setColor(box, "#5f6368");
+      lab.append(cb, box, el("span", "type-icon", TYPE_INFO[t].icon), el("span", "lname", TYPE_INFO[t].plural));
+      li.append(lab);
+      ul.append(li);
+    });
+  }
+
   // ---------- vistas ----------
   function renderMonth(view, idx) {
     view.className = "view view-mes";
@@ -514,7 +554,9 @@
         var b = btn("ag-item" + (isOfficial(it.h) ? "" : " off"));
         var dot = el("span", "ag-dot"); setColor(dot, it.layer.color);
         var lab = labelFor(it.h);
-        b.append(dot, el("span", "ag-title", it.h.localName), el("span", "ag-meta", C.flag(it.layer.code) + " " + cname(it.layer.code) + (lab ? " · " + lab : "")));
+        var tinfo = TYPE_INFO[typeOf(it.h)];
+        b.append(dot, el("span", "ag-title", (tinfo.icon ? tinfo.icon + " " : "") + it.h.localName + (it.h.from ? " · desde " + it.h.from : "")),
+          el("span", "ag-meta", C.flag(it.layer.code) + " " + cname(it.layer.code) + " · " + tinfo.label + (lab ? " · " + lab : "")));
         b.addEventListener("click", function () { openEvent(b, it, date); });
         list.append(b);
       });
@@ -533,6 +575,7 @@
     var idx = buildIndex();
     renderHeader();
     renderLayers();
+    renderTypes();
     renderMini(idx);
     var view = $("view"); view.textContent = "";
     if (state.view === "ano") renderYear(view, idx);

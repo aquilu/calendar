@@ -144,6 +144,10 @@ body.nav-closed .sidenav { visibility: hidden; }
 .chip:hover { filter: brightness(.94); }
 .chip-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chip-flag { flex: none; font-size: 12px; }
+.chip-type { flex: none; font-size: 11px; opacity: .9; }
+.types { padding-top: 12px; }
+.type-icon { width: 18px; text-align: center; flex: none; font-size: 13px; }
+.ag-type { margin-left: 6px; }
 .chip.off { background: none; color: var(--ink); font-weight: 400; }
 .chip.off::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
 .chip.off:hover { background: var(--hover); filter: none; }
@@ -255,7 +259,7 @@ button.yday.off { background: none !important; color: var(--ink); box-shadow: in
   .spacer { display: none; }
   .pill { padding: 0 10px; margin-right: 2px; }
   .period { font-size: 16px; }
-  .chip-flag { display: none; }
+  .chip-flag, .chip-type { display: none; }
   .ag-row { grid-template-columns: 80px 1fr; }
   .ag-meta { display: none; }
 }

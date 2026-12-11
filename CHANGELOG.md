@@ -1,0 +1,35 @@
+# Cambios
+
+Todos los cambios importantes de este proyecto se anotan aquí.
+Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones: [SemVer](https://semver.org/lang/es/).
+Cada cambio publicado sube la versión en `package.json` y agrega su sección arriba (una prueba lo exige).
+
+## [Sin publicar]
+
+## [1.3.0] - 2026-12-10
+### Agregado
+- Tipo de cada feriado: **fecha patria**, **religiosa** o **cívica** (`src/categories.js`, con ajustes por país en `data/overrides.json` → `category`). Los de otros países que no encajan quedan como "sin clasificar".
+- Filtro "Tipo de feriado" en el panel izquierdo; ícono 🏛 (patria) y ✝ (religiosa) en cada feriado; tipo y zona horaria en el detalle del evento y en la vista Agenda.
+- `CATEGORIES` en los `.ics` (Apple Calendar y Outlook lo muestran).
+- Guatemala: Nochebuena y Fin de Año salen en el `.ics` desde las 12:00, hora de Guatemala (`TZID=America/Guatemala` con su `VTIMEZONE`).
+- Este CHANGELOG.
+### Cambiado
+- `npm run fetch` ya no reescribe los `.ics` ni `data/` si los feriados no cambiaron (antes cambiaba la marca DTSTAMP de los 55 archivos en cada corrida).
+
+## [1.2.0] - 2026-12-10
+### Agregado
+- Honduras y El Salvador como capas base (9 países). Quien ya tenía capas guardadas los recibe una vez, sin perder sus colores.
+### Corregido
+- Honduras: el 3, 12 y 21 de octubre se descansan en el Feriado Morazánico, primer miércoles, jueves y viernes de octubre (Decreto 78-2015); las fechas originales quedan como conmemorativas. "Holy Thursday" → "Jueves Santo".
+
+## [1.1.0] - 2026-12-10
+### Agregado
+- `ics/todos.ics`: un solo calendario con los países base, cada evento con bandera y país en el título.
+- Botón "Suscribirse a todos" (Google Calendar, Apple/Outlook, copiar enlace, descargar las capas visibles).
+
+## [1.0.0] - 2026-12-10
+### Agregado
+- Primera versión publicada en GitHub Pages: vistas Mes, Año y Agenda al estilo Google Calendar, capas por país (55 países de América), mini calendario, enlaces que guardan la vista.
+- `.ics` por país para descargar o suscribirse (solo feriados oficiales).
+- Datos 2027–2029 de Nager.Date con correcciones verificadas: México (LFT art. 74), Costa Rica (MTSS), Guatemala (Decreto 19-2018), Panamá (Gaceta Oficial, Ley 118 de 2013), Colombia, EE. UU. (OPM) y Nicaragua.
+

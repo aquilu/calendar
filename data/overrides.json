@@ -1,5 +1,5 @@
 {
-  "_doc": "Correcciones manuales por país. rename: nombre local de la API -> nombre correcto. retype: nombre local -> tipos (Public = oficial). remove: fechas a quitar (YYYY-MM-DD; quita todo lo de esa fecha). add: feriados extra {date, localName, name, global, types, _fuente}.",
+  "_doc": "Correcciones manuales por país. rename: nombre local de la API -> nombre correcto. retype: nombre local -> tipos (Public = oficial). remove: fechas a quitar (YYYY-MM-DD; quita todo lo de esa fecha). add: feriados extra {date, localName, name, global, types, _fuente}. category: { localName: patria|religiosa|civica } fija el tipo cuando las reglas de src/categories.js no bastan. from: { localName: \"HH:MM\" } marca feriados que empiezan a esa hora (en el .ics salen con la zona del país).",
   "GT": {
     "rename": {
       "New Year's Day": "Año Nuevo",
@@ -59,7 +59,11 @@
         ],
         "_fuente": "Decreto 19-2018 (30 jun 2029 es sábado)"
       }
-    ]
+    ],
+    "from": {
+      "Nochebuena (desde mediodía)": "12:00",
+      "Fin de Año (desde mediodía)": "12:00"
+    }
   },
   "HN": {
     "_nota": "Decreto Legislativo 78-2015: los feriados del 3, 12 y 21 de octubre se trasladan al miércoles, jueves y viernes de la primera semana de octubre (Semana Morazánica). Fechas observadas: 2024 oct 2-4, 2025 oct 1-3, 2026 oct 7-9 (Secretaría de Gobernación; Cohep para el sector privado); jibble anuncia 2027 oct 6-8. Regla aplicada: primer miércoles de octubre y los dos días siguientes. Las fechas originales quedan como conmemorativas.",
